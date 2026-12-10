@@ -38,6 +38,13 @@ minecraft {
       args '--username', 'guest_player'
     }
 
+    if (rootProject.findProperty('clientRuntimeTest')?.isAvailable()) {
+      clientTest {
+        parent minecraft.runs.client
+        workingDirectory project.file('run/clienttest')
+      }
+    }
+
     server {
       jvmArgs "-XX:+AllowEnhancedClassRedefinition"
       workingDirectory project.file('run/server')

@@ -79,7 +79,7 @@ public class FireDetection {
       Level level, BlockPos center, int radiusX, int radiusY, int radiusZ) {
     int extinguished = 0;
     for (BlockPos blockPos : BlockPos.withinManhattan(center, radiusX, radiusY, radiusZ)) {
-      if (extinguish(level, blockPos, level.getBlockState(blockPos))) {
+      if (level.isLoaded(blockPos) && extinguish(level, blockPos, level.getBlockState(blockPos))) {
         extinguished++;
       }
     }
@@ -89,7 +89,7 @@ public class FireDetection {
   public static boolean hasFireWithin(
       Level level, BlockPos center, int radiusX, int radiusY, int radiusZ) {
     for (BlockPos blockPos : BlockPos.withinManhattan(center, radiusX, radiusY, radiusZ)) {
-      if (isFireBlock(level.getBlockState(blockPos))) {
+      if (level.isLoaded(blockPos) && isFireBlock(level.getBlockState(blockPos))) {
         return true;
       }
     }
