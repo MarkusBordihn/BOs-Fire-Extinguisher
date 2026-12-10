@@ -5,6 +5,12 @@
 This change log includes the summarized changes.
 For the full changelog, please go to the [GitHub History][history] instead.
 
+### 9.2.0
+
+- Fixed fire detection loading distant chunks when large radii are configured.
+- Added client tests for fire extinguishers, fire armor, fire alarms, creative tabs and blocks.
+- Updated the tested NeoForge version to 21.11.48, which fixes three network vulnerabilities.
+
 ### 9.1.1
 
 - Fixed item tooltips crashing dedicated Fabric servers.

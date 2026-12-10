@@ -70,13 +70,21 @@ public class FireAlarmNetwork {
             <= FireExtinguisherConfig.fireAlarmControlPanelRadiusZ;
   }
 
-  public static List<BlockPos> findSignalBlocksAround(ServerLevel serverLevel, BlockPos center) {
+  private static List<BlockPos> findLoadedBlocksInPanelRadius(
+      ServerLevel serverLevel, BlockPos center, Predicate<BlockState> filter) {
     return FireAlarmAreaScanner.findLoadedBlocks(
         serverLevel,
         center,
         FireExtinguisherConfig.fireAlarmControlPanelRadiusX,
         FireExtinguisherConfig.fireAlarmControlPanelRadiusY,
         FireExtinguisherConfig.fireAlarmControlPanelRadiusZ,
+        filter);
+  }
+
+  public static List<BlockPos> findSignalBlocksAround(ServerLevel serverLevel, BlockPos center) {
+    return findLoadedBlocksInPanelRadius(
+        serverLevel,
+        center,
         blockState -> blockState.getBlock() instanceof AbstractFireAlarmSignalBlock);
   }
 
@@ -96,7 +104,11 @@ public class FireAlarmNetwork {
       return false;
     }
 
-    for (BlockPos panelPos : findSignalBlocksAround(serverLevel, blockPos)) {
+    for (BlockPos panelPos :
+        findLoadedBlocksInPanelRadius(
+            serverLevel,
+            blockPos,
+            blockState -> blockState.getBlock() instanceof FireAlarmControlPanelBlock)) {
       BlockState panelState = serverLevel.getBlockState(panelPos);
       if (panelState.getBlock() instanceof FireAlarmControlPanelBlock controlPanel
           && !controlPanel.isPowered(panelState)) {
@@ -123,15 +135,11 @@ public class FireAlarmNetwork {
   }
 
   public static void releaseSwitchesAround(ServerLevel serverLevel, BlockPos panelPos) {
-    List<BlockPos> switchPositions =
-        FireAlarmAreaScanner.findLoadedBlocks(
+    for (BlockPos switchPos :
+        findLoadedBlocksInPanelRadius(
             serverLevel,
             panelPos,
-            FireExtinguisherConfig.fireAlarmControlPanelRadiusX,
-            FireExtinguisherConfig.fireAlarmControlPanelRadiusY,
-            FireExtinguisherConfig.fireAlarmControlPanelRadiusZ,
-            blockState -> blockState.getBlock() instanceof FireAlarmSwitchBlock);
-    for (BlockPos switchPos : switchPositions) {
+            blockState -> blockState.getBlock() instanceof FireAlarmSwitchBlock)) {
       BlockState switchState = serverLevel.getBlockState(switchPos);
       if (switchState.getBlock() instanceof FireAlarmSwitchBlock alarmSwitch) {
         alarmSwitch.release(serverLevel, switchPos, switchState);
