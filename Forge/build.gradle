@@ -15,6 +15,17 @@ base {
 
 println('Java: ' + System.getProperty('java.version') + ' JVM: ' + System.getProperty('java.vm.version') + '(' + System.getProperty('java.vendor') + ') Arch: ' + System.getProperty('os.arch'))
 
+// ForgeGradle 7 only inherits launch settings from the Forge metadata for runs named like one of
+// its own, so a custom client run has to repeat the ones of the "client" entry.
+def configureAsClient = { run ->
+  run.mainClass = 'net.minecraftforge.bootstrap.ForgeBootstrap'
+  run.args '--launchTarget', 'forge_userdev_client', '--version', 'MOD_DEV', '--assetIndex',
+      '{asset_index}', '--assetsDir', '{assets_root}', '--gameDir', '.'
+  run.jvmArgs '-Djava.net.preferIPv6Addresses=system', '-XX:+UseCompactObjectHeaders',
+      '-XX:StackShadowPages=32'
+  run.environment(['MCP_MAPPINGS': '{mcp_mappings}'])
+}
+
 minecraft {
   mappings channel: 'official', version: "${project.minecraft_version}"
 
@@ -26,6 +37,14 @@ minecraft {
 
     client {
       workingDir = project.file('run/client')
+    }
+
+    if (rootProject.findProperty('clientRuntimeTest')?.isAvailable()) {
+      clientTest {
+        configureAsClient(it)
+        workingDir = project.file('run/clienttest')
+        systemProperty 'eventbus.api.strictRuntimeChecks', 'false'
+      }
     }
 
     server {
