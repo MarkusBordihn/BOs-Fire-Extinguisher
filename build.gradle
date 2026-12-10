@@ -1,3 +1,28 @@
+import java.util.zip.ZipFile
+
+buildscript {
+  // The toolkit is only published to Maven Local, so its client test plugin stays optional and a
+  // machine without it still builds and runs the game tests.
+  String toolkitPluginModule = "client_runtime_interface_toolkit-gradle-plugin-${minecraft_version}"
+  String toolkitPluginVersion = '2.4.0'
+  File toolkitPluginDirectory = new File(
+      System.getProperty('maven.repo.local', "${System.getProperty('user.home')}/.m2/repository"),
+      "de/markusbordihn/clientruntimeinterfacetoolkit/${toolkitPluginModule}/${toolkitPluginVersion}")
+  ext.clientRuntimeTestPluginAvailable = toolkitPluginDirectory.isDirectory()
+  repositories {
+    mavenLocal {
+      content {
+        includeGroup 'de.markusbordihn.clientruntimeinterfacetoolkit'
+      }
+    }
+  }
+  dependencies {
+    if (clientRuntimeTestPluginAvailable) {
+      classpath "de.markusbordihn.clientruntimeinterfacetoolkit:${toolkitPluginModule}:${toolkitPluginVersion}"
+    }
+  }
+}
+
 plugins {
   id 'idea'
   id "org.jetbrains.gradle.plugin.idea-ext" version "1.1.8"
@@ -12,10 +37,75 @@ tasks.register('allGameTests') {
   dependsOn ':Fabric:runGameTest', ':Forge:runGameTestServer', ':NeoForge:runGameTestServer'
 }
 
+tasks.register('verifyProductionJars') {
+  group = 'verification'
+  description = 'Checks that release jars contain no client test, JUnit or toolkit classes.'
+  dependsOn ':Fabric:remapJar', ':Forge:jar', ':NeoForge:jar'
+
+  // Unlike the sibling mods, game tests ship in the release jar on purpose and are not rejected.
+  doLast {
+    [project(':Fabric').tasks.named('remapJar'),
+     project(':Forge').tasks.named('jar'),
+     project(':NeoForge').tasks.named('jar')].each { archiveTask ->
+      File archiveFile = archiveTask.get().archiveFile.get().asFile
+      new ZipFile(archiveFile).withCloseable { archive ->
+        archive.entries().each { entry ->
+          String entryName = entry.name.toLowerCase(Locale.ROOT)
+          if (entryName.contains('/clienttest/') || entryName.startsWith('org/junit/')
+              || entryName.startsWith('org/mockito/')
+              || entryName.startsWith('de/markusbordihn/clientruntimeinterfacetoolkit/')) {
+            throw new GradleException("Test content in ${archiveFile.name}: ${entry.name}")
+          }
+        }
+      }
+      logger.lifecycle("Verified production jar: ${archiveFile.name}")
+    }
+  }
+}
+
 tasks.register('fullCheck') {
   group = 'verification'
   description = 'Runs the standard checks and the Fabric, Forge and NeoForge game tests.'
-  dependsOn ':Common:check', ':Fabric:check', ':Forge:check', ':NeoForge:check', 'allGameTests'
+  dependsOn ':Common:check', ':Fabric:check', ':Forge:check', ':NeoForge:check', 'allGameTests', 'verifyProductionJars'
+}
+
+tasks.register('publishModrinth') {
+  group = 'publishing'
+  description = 'Publishes Forge, NeoForge and Fabric to Modrinth.'
+  dependsOn ':Forge:modrinth', ':NeoForge:modrinth', ':Fabric:modrinth'
+  mustRunAfter 'fullCheck'
+}
+
+tasks.register('publishDelay') {
+  description = 'Pauses between Modrinth and CurseForge uploads so logs do not interfere.'
+  mustRunAfter 'publishModrinth'
+  doLast {
+    println 'Waiting 5 seconds before CurseForge upload...'
+    sleep(5000)
+  }
+}
+
+tasks.register('publishCurseForge') {
+  group = 'publishing'
+  description = 'Publishes Forge, NeoForge and Fabric to CurseForge.'
+  dependsOn ':Forge:curseforge', ':NeoForge:curseforge', ':Fabric:curseforge'
+  mustRunAfter 'publishDelay'
+}
+
+tasks.register('publishMods') {
+  group = 'publishing'
+  description = 'Builds, runs full checks, then publishes to Modrinth and (after a 5s pause) CurseForge.'
+  dependsOn 'fullCheck', 'publishModrinth', 'publishDelay', 'publishCurseForge'
+}
+
+// Gradle applies mustRunAfter of an aggregate task only to itself, not to the upload tasks it depends on.
+subprojects {
+  tasks.matching { task -> task.name == 'modrinth' }.configureEach {
+    mustRunAfter rootProject.tasks.named('fullCheck')
+  }
+  tasks.matching { task -> task.name == 'curseforge' }.configureEach {
+    mustRunAfter rootProject.tasks.named('publishDelay')
+  }
 }
 
 subprojects {
@@ -44,7 +134,8 @@ subprojects {
   }
 
   tasks.register('wrapper', Wrapper) {
-    gradleVersion = '8.14.5'
+    gradleVersion = '8.14.9'
+    distributionSha256Sum = 'a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff'
     distributionType = Wrapper.DistributionType.BIN
   }
 
@@ -68,4 +159,8 @@ subprojects {
       downloadJavadoc = true
     }
   }
+}
+
+if (clientRuntimeTestPluginAvailable) {
+  apply plugin: 'de.markusbordihn.clientruntimeinterfacetoolkit.client-test'
 }
