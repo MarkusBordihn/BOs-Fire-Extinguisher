@@ -21,14 +21,14 @@ package de.markusbordihn.fireextinguisher.sounds;
 
 import de.markusbordihn.fireextinguisher.Constants;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModSoundEvents {
   public static final DeferredRegister<SoundEvent> SOUNDS =
-      DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, Constants.MOD_ID);
+      DeferredRegister.create(Registries.SOUND_EVENT, Constants.MOD_ID);
 
   public static final Holder<SoundEvent> FIRE_ALARM_BELL =
       SOUNDS.register(

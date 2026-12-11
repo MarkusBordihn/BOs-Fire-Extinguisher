@@ -61,6 +61,9 @@ dependencies {
     compileOnly "curse.maven:jei-238222:${project.neoforge_jei_mod}"
     runtimeOnly "curse.maven:jei-238222:${project.neoforge_jei_mod}"
   }
+  if (project.hasProperty('neoforge_mezz_config_mod') && project.neoforge_mezz_config_mod) {
+    runtimeOnly "curse.maven:mezzconfig-1689768:${project.neoforge_mezz_config_mod}"
+  }
 
   if (project.hasProperty('neoforge_xaeros_minimap_mod') && project.neoforge_xaeros_minimap_mod) {
     runtimeOnly "curse.maven:xaeros-minimap-263420:${project.neoforge_xaeros_minimap_mod}"

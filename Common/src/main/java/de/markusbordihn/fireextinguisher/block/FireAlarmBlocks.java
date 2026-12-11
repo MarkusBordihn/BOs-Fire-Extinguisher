@@ -24,7 +24,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -52,7 +52,7 @@ public class FireAlarmBlocks {
                       Identifier.fromNamespaceAndPath(Constants.MOD_ID, FireAlarmSwitchBlock.ID)))
               .noCollision()
               .strength(0.5F)
-              .sound(SoundType.STONE)
+              .sound(BlockSoundSets.STONE)
               .pushReaction(PushReaction.POPPED));
   public static final Block FIRE_ALARM_SWITCH_EU =
       new FireAlarmSwitchBlock(
@@ -64,7 +64,7 @@ public class FireAlarmBlocks {
                           Constants.MOD_ID, FireAlarmSwitchBlock.ID_EU)))
               .noCollision()
               .strength(0.5F)
-              .sound(SoundType.STONE)
+              .sound(BlockSoundSets.STONE)
               .pushReaction(PushReaction.POPPED),
           8,
           8,
@@ -79,7 +79,7 @@ public class FireAlarmBlocks {
                           Constants.MOD_ID, FireAlarmSwitchBlock.ID_JP)))
               .noCollision()
               .strength(0.5F)
-              .sound(SoundType.STONE)
+              .sound(BlockSoundSets.STONE)
               .pushReaction(PushReaction.POPPED),
           5,
           10,
@@ -96,7 +96,7 @@ public class FireAlarmBlocks {
               .instrument(NoteBlockInstrument.BELL)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL)
+              .sound(BlockSoundSets.METAL)
               .lightLevel(FireAlarmControlPanelBlock::getLightEmission));
   public static final Block FIRE_ALARM_LIGHT =
       new FireAlarmLightBlock(
@@ -109,7 +109,7 @@ public class FireAlarmBlocks {
               .instrument(NoteBlockInstrument.BELL)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL)
+              .sound(BlockSoundSets.METAL)
               .lightLevel(FireAlarmLightBlock::getLightEmission));
   public static final Block FIRE_ALARM_BELL =
       new FireAlarmBellBlock(
@@ -122,7 +122,7 @@ public class FireAlarmBlocks {
               .instrument(NoteBlockInstrument.BELL)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL)
+              .sound(BlockSoundSets.METAL)
               .lightLevel(FireAlarmBellBlock::getLightEmission));
   public static final Block FIRE_ALARM_SIREN =
       new FireAlarmSirenBlock(
@@ -135,7 +135,7 @@ public class FireAlarmBlocks {
               .instrument(NoteBlockInstrument.BELL)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL)
+              .sound(BlockSoundSets.METAL)
               .lightLevel(FireAlarmSirenBlock::getLightEmission));
   public static final Block FIRE_ALARM_SMOKE_DETECTOR =
       new FireAlarmSmokeDetectorBlock(
@@ -149,7 +149,7 @@ public class FireAlarmBlocks {
               .mapColor(MapColor.WOOD)
               .instrument(NoteBlockInstrument.BASS)
               .strength(0.2F)
-              .sound(SoundType.WOOD)
+              .sound(BlockSoundSets.WOOD)
               .ignitedByLava()
               .lightLevel(FireAlarmSmokeDetectorBlock::getLightEmission));
   public static final Block FIRE_ALARM_SMOKE_DETECTOR_SILENT =
@@ -164,7 +164,7 @@ public class FireAlarmBlocks {
               .mapColor(MapColor.WOOD)
               .instrument(NoteBlockInstrument.BASS)
               .strength(0.2F)
-              .sound(SoundType.WOOD)
+              .sound(BlockSoundSets.WOOD)
               .ignitedByLava()
               .lightLevel(FireAlarmSmokeDetectorSilentBlock::getLightEmission));
 

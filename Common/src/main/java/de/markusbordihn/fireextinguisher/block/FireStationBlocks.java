@@ -24,7 +24,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -39,7 +39,7 @@ public class FireStationBlocks {
                       Identifier.fromNamespaceAndPath(Constants.MOD_ID, FirePoleBlock.ID)))
               .mapColor(MapColor.COLOR_YELLOW)
               .strength(2.0F, 6.0F)
-              .sound(SoundType.METAL)
+              .sound(BlockSoundSets.METAL)
               .noOcclusion());
   public static final Block FIRE_HYDRANT =
       new FireHydrantBlock(
@@ -51,7 +51,7 @@ public class FireStationBlocks {
               .mapColor(MapColor.COLOR_RED)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL)
+              .sound(BlockSoundSets.METAL)
               .noOcclusion());
 
   protected FireStationBlocks() {}

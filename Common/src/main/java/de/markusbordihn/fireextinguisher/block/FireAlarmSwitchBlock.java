@@ -157,7 +157,12 @@ public class FireAlarmSwitchBlock extends FaceAttachedHorizontalDirectionalBlock
     } else {
       boolean isPowered = this.pull(blockState, level, blockPos).getValue(POWERED);
       if (isPowered) {
-        level.playSound(null, blockPos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 0.3F, 0.6F);
+        SoundEvents.GLASS
+            .breakSound()
+            .ifPresent(
+                glassBreakSound ->
+                    level.playSound(
+                        null, blockPos, glassBreakSound.value(), SoundSource.BLOCKS, 0.3F, 0.6F));
       }
       float clickPitch = isPowered ? 0.6F : 0.5F;
       level.playSound(

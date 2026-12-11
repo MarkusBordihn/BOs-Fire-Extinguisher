@@ -24,7 +24,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -40,7 +40,7 @@ public class ExitSignBlocks {
               .mapColor(MapColor.STONE)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL));
+              .sound(BlockSoundSets.METAL));
   public static final Block EXIT_SIGN_LEFT =
       new ExitSign(
           BlockBehaviour.Properties.of()
@@ -51,7 +51,7 @@ public class ExitSignBlocks {
               .mapColor(MapColor.STONE)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL));
+              .sound(BlockSoundSets.METAL));
   public static final Block EXIT_SIGN_LEFT_DOWN =
       new ExitSign(
           BlockBehaviour.Properties.of()
@@ -62,7 +62,7 @@ public class ExitSignBlocks {
               .mapColor(MapColor.STONE)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL));
+              .sound(BlockSoundSets.METAL));
   public static final Block EXIT_SIGN_LEFT_UP =
       new ExitSign(
           BlockBehaviour.Properties.of()
@@ -73,7 +73,7 @@ public class ExitSignBlocks {
               .mapColor(MapColor.STONE)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL));
+              .sound(BlockSoundSets.METAL));
   public static final Block EXIT_SIGN_RIGHT =
       new ExitSign(
           BlockBehaviour.Properties.of()
@@ -84,7 +84,7 @@ public class ExitSignBlocks {
               .mapColor(MapColor.STONE)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL));
+              .sound(BlockSoundSets.METAL));
   public static final Block EXIT_SIGN_RIGHT_DOWN =
       new ExitSign(
           BlockBehaviour.Properties.of()
@@ -95,7 +95,7 @@ public class ExitSignBlocks {
               .mapColor(MapColor.STONE)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL));
+              .sound(BlockSoundSets.METAL));
   public static final Block EXIT_SIGN_RIGHT_UP =
       new ExitSign(
           BlockBehaviour.Properties.of()
@@ -106,7 +106,7 @@ public class ExitSignBlocks {
               .mapColor(MapColor.STONE)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL));
+              .sound(BlockSoundSets.METAL));
   public static final Block EXIT_SIGN_PLAIN_LEFT =
       new ExitSign(
           BlockBehaviour.Properties.of()
@@ -117,7 +117,7 @@ public class ExitSignBlocks {
               .mapColor(MapColor.STONE)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL));
+              .sound(BlockSoundSets.METAL));
   public static final Block EXIT_SIGN_PLAIN_RIGHT =
       new ExitSign(
           BlockBehaviour.Properties.of()
@@ -128,7 +128,7 @@ public class ExitSignBlocks {
               .mapColor(MapColor.STONE)
               .requiresCorrectToolForDrops()
               .strength(3.0F, 6.0F)
-              .sound(SoundType.METAL));
+              .sound(BlockSoundSets.METAL));
 
   protected ExitSignBlocks() {}
 }

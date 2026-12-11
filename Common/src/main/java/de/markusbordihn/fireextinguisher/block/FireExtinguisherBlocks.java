@@ -24,7 +24,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -40,7 +40,7 @@ public class FireExtinguisherBlocks {
               .mapColor(MapColor.METAL)
               .instabreak()
               .noOcclusion()
-              .sound(SoundType.METAL));
+              .sound(BlockSoundSets.METAL));
   public static final Block FIRE_EXTINGUISHER_COPPER =
       new FireExtinguisherBlock(
           BlockBehaviour.Properties.of()
@@ -52,7 +52,7 @@ public class FireExtinguisherBlocks {
               .mapColor(MapColor.METAL)
               .instabreak()
               .noOcclusion()
-              .sound(SoundType.METAL));
+              .sound(BlockSoundSets.METAL));
 
   protected FireExtinguisherBlocks() {}
 }

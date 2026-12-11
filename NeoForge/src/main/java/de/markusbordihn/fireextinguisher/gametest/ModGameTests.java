@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
@@ -48,7 +48,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModGameTests {
 
   private static final DeferredRegister<Consumer<GameTestHelper>> TEST_FUNCTIONS =
-      DeferredRegister.create(BuiltInRegistries.TEST_FUNCTION, Constants.MOD_ID);
+      DeferredRegister.create(Registries.TEST_FUNCTION, Constants.MOD_ID);
   private static final List<TestEntry> TEST_ENTRIES = new ArrayList<>();
   private static final int DEFAULT_MAX_TICKS = 100;
   private static final Identifier STRUCTURE_1X1X1 =
@@ -769,7 +769,7 @@ public final class ModGameTests {
       event.registerTest(
           testEntry.testFunction().getId(),
           new FunctionGameTestInstance(
-              testEntry.testFunction().getKey(),
+              testEntry.testFunction().key(),
               new TestData<>(environment, testEntry.structure(), testEntry.maxTicks(), 0, true)));
     }
   }

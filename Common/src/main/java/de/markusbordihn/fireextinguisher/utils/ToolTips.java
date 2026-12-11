@@ -43,7 +43,7 @@ public class ToolTips {
               .getSplitter()
               .splitLines(componentString, MAX_TOOLTIP_WIDTH, Style.EMPTY);
       for (FormattedText line : lines) {
-        tooltip.accept(Component.literal(line.getString()).withStyle(style));
+        tooltip.accept(Component.literal(line.getString(FormattedText.DEFAULT_MAX_ITERATION)).withStyle(style));
       }
     } else {
       tooltip.accept(component);
