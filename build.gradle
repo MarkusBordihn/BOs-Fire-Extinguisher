@@ -90,6 +90,9 @@ tasks.register('publishMods') {
 }
 
 // Gradle applies mustRunAfter of an aggregate task only to itself, not to the upload tasks it depends on.
+def ghostRefScript = file("${findProperty('ghostRefIndex')}/gradle/ghost-ref-minecraft-${minecraft_version}.gradle")
+if (ghostRefScript.isFile()) apply from: ghostRefScript
+
 subprojects {
   tasks.matching { task -> task.name == 'modrinth' }.configureEach {
     mustRunAfter rootProject.tasks.named('fullCheck')
