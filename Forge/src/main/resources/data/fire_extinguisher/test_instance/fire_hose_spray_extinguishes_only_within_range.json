@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "function": "fire_extinguisher:fire_hose_spray_extinguishes_only_within_range",
+  "environment": "minecraft:default",
+  "structure": "fire_extinguisher:gametest.3x3x3",
+  "max_ticks": 100,
+  "sky_access": true
+}

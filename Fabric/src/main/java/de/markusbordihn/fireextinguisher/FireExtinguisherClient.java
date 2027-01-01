@@ -19,9 +19,23 @@
 
 package de.markusbordihn.fireextinguisher;
 
+import de.markusbordihn.fireextinguisher.block.FireCabinetBlock;
+import de.markusbordihn.fireextinguisher.block.entity.FireCabinetBlockEntity;
+import de.markusbordihn.fireextinguisher.client.renderer.FireCabinetRenderState;
+import de.markusbordihn.fireextinguisher.client.renderer.FireCabinetRenderer;
+import de.markusbordihn.fireextinguisher.client.renderer.FireHoseLineRenderer;
+import de.markusbordihn.fireextinguisher.client.renderer.FireHoseNozzleProperty;
+import de.markusbordihn.fireextinguisher.client.renderer.FireHosePose;
+import de.markusbordihn.fireextinguisher.hose.FireHoseSpray;
 import de.markusbordihn.fireextinguisher.tabs.ModTabs;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.Registry;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -36,5 +50,27 @@ public class FireExtinguisherClient implements ClientModInitializer {
 
     log.info("{} Tabs ...", Constants.LOG_REGISTER_PREFIX);
     ModTabs.registerModTabs();
+
+    log.info("{} Renderer ...", Constants.LOG_REGISTER_PREFIX);
+    BlockEntityRendererProvider<FireCabinetBlockEntity, FireCabinetRenderState>
+        fireCabinetRenderer = FireCabinetRenderer::new;
+    Registry.register(
+        BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+        Constants.MOD_ID_PREFIX + FireCabinetBlock.ID,
+        fireCabinetRenderer);
+    Registry.register(
+        BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE,
+        FireHoseNozzleProperty.ID,
+        FireHoseNozzleProperty.TYPE);
+    FireHoseSpray.setNozzleView(
+        FireHosePose::isSeenInFirstPerson, FireHosePose::getThirdPersonNozzleTip);
+    LevelRenderEvents.COLLECT_SUBMITS.register(FireExtinguisherClient::submitHoseLines);
+  }
+
+  private static void submitHoseLines(LevelSubmitContext context) {
+    FireHoseLineRenderer.submit(
+        context.submitNodeCollector(),
+        context.gameRenderer().mainCamera(),
+        Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true));
   }
 }

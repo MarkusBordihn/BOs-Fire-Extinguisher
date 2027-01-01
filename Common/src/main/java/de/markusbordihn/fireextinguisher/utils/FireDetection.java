@@ -21,6 +21,7 @@ package de.markusbordihn.fireextinguisher.utils;
 
 import de.markusbordihn.fireextinguisher.Constants;
 import de.markusbordihn.fireextinguisher.config.FireExtinguisherConfig;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -78,10 +79,22 @@ public class FireDetection {
 
   public static int extinguishWithin(
       Level level, BlockPos center, int radiusX, int radiusY, int radiusZ) {
+    return extinguishWithin(level, center, radiusX, radiusY, radiusZ, blockPos -> true);
+  }
+
+  public static int extinguishWithin(
+      Level level,
+      BlockPos center,
+      int radiusX,
+      int radiusY,
+      int radiusZ,
+      Predicate<BlockPos> mayChange) {
     int extinguished = 0;
     for (BlockPos blockPos :
         BlockPos.withinBoxByManhattanDistance(center, radiusX, radiusY, radiusZ)) {
-      if (level.isLoaded(blockPos) && extinguish(level, blockPos, level.getBlockState(blockPos))) {
+      if (level.isLoaded(blockPos)
+          && mayChange.test(blockPos)
+          && extinguish(level, blockPos, level.getBlockState(blockPos))) {
         extinguished++;
       }
     }

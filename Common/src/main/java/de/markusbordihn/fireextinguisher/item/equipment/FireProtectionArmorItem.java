@@ -18,8 +18,13 @@
  */
 package de.markusbordihn.fireextinguisher.item.equipment;
 
+import de.markusbordihn.fireextinguisher.Constants;
 import de.markusbordihn.fireextinguisher.config.FireExtinguisherConfig;
 import de.markusbordihn.fireextinguisher.item.ModArmorMaterials;
+import de.markusbordihn.fireextinguisher.utils.ToolTips;
+import java.util.function.Consumer;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -76,6 +81,13 @@ public class FireProtectionArmorItem extends Item {
 
     return serverPlayer.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof FireBootsItem
         && FireExtinguisherConfig.fireBootsSlowDownEnabled;
+  }
+
+  protected static void addHelmetRequiredTooltip(Consumer<Component> tooltipConsumer) {
+    ToolTips.addTooltip(
+        tooltipConsumer,
+        Component.translatable(Constants.TEXT_PREFIX + "fire_armor_helmet_required")
+            .withStyle(ChatFormatting.YELLOW));
   }
 
   public ArmorMaterial getArmorMaterial() {

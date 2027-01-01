@@ -1,19 +1,35 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,hose=false": {
       "model": "fire_extinguisher:block/fire_hydrant",
       "y": 0
     },
-    "facing=east": {
+    "facing=east,hose=false": {
       "model": "fire_extinguisher:block/fire_hydrant",
       "y": 90
     },
-    "facing=south": {
+    "facing=south,hose=false": {
       "model": "fire_extinguisher:block/fire_hydrant",
       "y": 180
     },
-    "facing=west": {
+    "facing=west,hose=false": {
       "model": "fire_extinguisher:block/fire_hydrant",
+      "y": 270
+    },
+    "facing=north,hose=true": {
+      "model": "fire_extinguisher:block/fire_hydrant_hose",
+      "y": 0
+    },
+    "facing=east,hose=true": {
+      "model": "fire_extinguisher:block/fire_hydrant_hose",
+      "y": 90
+    },
+    "facing=south,hose=true": {
+      "model": "fire_extinguisher:block/fire_hydrant_hose",
+      "y": 180
+    },
+    "facing=west,hose=true": {
+      "model": "fire_extinguisher:block/fire_hydrant_hose",
       "y": 270
     }
   }

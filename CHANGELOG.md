@@ -1,9 +1,30 @@
-# Changelog for Fire Extinguisher (26.2)
+# Changelog for Fire Extinguisher (26.4)
 
 ## Note
 
 This change log includes the summarized changes. For the full changelog, please go to
 the [GitHub History][history] instead.
+
+### 9.3.0
+
+- Fixed #19 by detecting and extinguishing the flames of the Burnt mod.
+- Fixed fire alarm light and control panel staying on when wired with redstone dust.
+- Fixed fire alarm staying off after a server restart while the fire is still burning.
+- Fixed fire extinguisher ignoring its cooldown on mobs and players.
+- Fixed exit signs not attaching to walls below Y=0.
+- Fixed fire axe not stripping logs and scraping copper.
+- Fixed missing hint that fire armor only works with the matching helmet.
+- Fixed fire extinguishers losing their wear, name and enchantments when placed and broken.
+- Changed fire extinguishers to briefly chill other players instead of stopping them.
+- Changed fire extinguishers to stay in place when pushed by a piston.
+- Changed fire sprinklers to water farmland and crops (`fireSprinklerWateringEnabled`).
+- Changed the minimum Forge version to 67.0.7, which fixes missing particles.
+- Added fire hose for the fire hydrant with a jet for distant fires and a spray for crops.
+- Added fire cabinet that stores a fire hose and one more item behind glass.
+- Added filling buckets and bottles at the fire hydrant (`fireHydrantWaterSourceEnabled`).
+- Added config options for fire hose length, range, knockback and crop growth.
+- Improved textures of blocks, items and fire armor.
+- Improved fire sprinklers with a water burst and rain sound.
 
 ### 9.2.0
 

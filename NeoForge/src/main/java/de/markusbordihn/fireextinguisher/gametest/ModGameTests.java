@@ -32,6 +32,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
 import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Rotation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -60,6 +62,7 @@ public final class ModGameTests {
   private static final Identifier CONTROL_PANEL_LATCHING_ENVIRONMENT =
       Identifier.parse(FireAlarmControlPanelTestHelper.LATCHING_ENVIRONMENT);
 
+  private static final ExitSignTest EXIT_SIGN_TESTS = new ExitSignTest();
   private static final FireAlarmControlPanelTest FIRE_ALARM_CONTROL_PANEL_TESTS =
       new FireAlarmControlPanelTest();
   private static final FireAlarmSignalTest FIRE_ALARM_SIGNAL_TESTS = new FireAlarmSignalTest();
@@ -67,8 +70,10 @@ public final class ModGameTests {
       new FireAlarmSmokeDetectorTest();
   private static final FireArmorTest FIRE_ARMOR_TESTS = new FireArmorTest();
   private static final FireAxeTest FIRE_AXE_TESTS = new FireAxeTest();
+  private static final FireCabinetTest FIRE_CABINET_TESTS = new FireCabinetTest();
   private static final FireDetectionTest FIRE_DETECTION_TESTS = new FireDetectionTest();
   private static final FireExtinguisherTest FIRE_EXTINGUISHER_TESTS = new FireExtinguisherTest();
+  private static final FireHoseTest FIRE_HOSE_TESTS = new FireHoseTest();
   private static final FireHydrantTest FIRE_HYDRANT_TESTS = new FireHydrantTest();
   private static final FirePoleTest FIRE_POLE_TESTS = new FirePoleTest();
   private static final FireSprinklerTest FIRE_SPRINKLER_TESTS = new FireSprinklerTest();
@@ -81,6 +86,11 @@ public final class ModGameTests {
   private static final TooltipTest TOOLTIP_TESTS = new TooltipTest();
 
   static {
+    register(
+        "exit_sign_wall_placement_below_zero",
+        EXIT_SIGN_TESTS::testWallPlacementBelowZero,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
     register(
         "fire_alarm_control_panel_redstone_powers_alarms_in_range",
         FIRE_ALARM_CONTROL_PANEL_TESTS::testRedstonePowersAlarmsInRange,
@@ -106,7 +116,18 @@ public final class ModGameTests {
         FIRE_ALARM_CONTROL_PANEL_TESTS::testLatchingKeepsAlarmsUntilReset,
         STRUCTURE_3X3X3,
         FireAlarmControlPanelTestHelper.TIMEOUT_TICKS,
-        CONTROL_PANEL_LATCHING_ENVIRONMENT);
+        CONTROL_PANEL_LATCHING_ENVIRONMENT,
+        false);
+    register(
+        "fire_alarm_control_panel_panel_and_light_on_same_dust_are_released",
+        FIRE_ALARM_CONTROL_PANEL_TESTS::testPanelAndLightOnSameDustAreReleased,
+        STRUCTURE_3X3X3,
+        FireAlarmControlPanelTestHelper.TIMEOUT_TICKS);
+    register(
+        "fire_alarm_control_panel_smoke_detector_restores_alarm_after_restart",
+        FIRE_ALARM_CONTROL_PANEL_TESTS::testSmokeDetectorRestoresAlarmAfterRestart,
+        STRUCTURE_3X3X3,
+        FireAlarmControlPanelTestHelper.TIMEOUT_TICKS);
     register(
         "fire_alarm_signal_bell_follows_redstone_signal",
         FIRE_ALARM_SIGNAL_TESTS::testBellFollowsRedstoneSignal,
@@ -142,6 +163,11 @@ public final class ModGameTests {
         FIRE_ALARM_SIGNAL_TESTS::testSwitchJpTogglesRedstoneSignal,
         STRUCTURE_3X3X3,
         FireAlarmSignalTestHelper.TIMEOUT_TICKS);
+    register(
+        "fire_alarm_signal_light_releases_dust_wiring",
+        FIRE_ALARM_SIGNAL_TESTS::testLightReleasesDustWiring,
+        STRUCTURE_3X3X3,
+        FireAlarmSignalTestHelper.DUST_TIMEOUT_TICKS);
     register(
         "fire_alarm_smoke_detector_detects_fire",
         FIRE_ALARM_SMOKE_DETECTOR_TESTS::testDetectsFire,
@@ -195,6 +221,73 @@ public final class ModGameTests {
     register(
         "fire_axe_without_fire_keeps_durability",
         FIRE_AXE_TESTS::testWithoutFireKeepsDurability,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_axe_strips_logs", FIRE_AXE_TESTS::testStripsLogs, STRUCTURE_3X3X3, DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_stows_hose_before_item",
+        FIRE_CABINET_TESTS::testStowsHoseBeforeItem,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_stows_single_item",
+        FIRE_CABINET_TESTS::testStowsSingleItem,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_takes_clicked_part",
+        FIRE_CABINET_TESTS::testTakesClickedPart,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_takes_only_stored_part_from_anywhere",
+        FIRE_CABINET_TESTS::testTakesOnlyStoredPartFromAnywhere,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_sneaking_toggles_doors",
+        FIRE_CABINET_TESTS::testSneakingTogglesDoors,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_empty_hand_toggles_empty_cabinet",
+        FIRE_CABINET_TESTS::testEmptyHandTogglesEmptyCabinet,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_stows_from_offhand",
+        FIRE_CABINET_TESTS::testStowsFromOffhand,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_stowing_disconnects_hose",
+        FIRE_CABINET_TESTS::testStowingDisconnectsHose,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_contents_survive_saving",
+        FIRE_CABINET_TESTS::testContentsSurviveSaving,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_emptied_cabinet_is_sent_to_clients",
+        FIRE_CABINET_TESTS::testEmptiedCabinetIsSentToClients,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_breaking_drops_contents",
+        FIRE_CABINET_TESTS::testBreakingDropsContents,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_removing_wall_drops_cabinet",
+        FIRE_CABINET_TESTS::testRemovingWallDropsCabinet,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_cabinet_only_mounts_on_walls",
+        FIRE_CABINET_TESTS::testOnlyMountsOnWalls,
         STRUCTURE_3X3X3,
         DEFAULT_MAX_TICKS);
     register(
@@ -253,6 +346,131 @@ public final class ModGameTests {
         STRUCTURE_3X3X3,
         DEFAULT_MAX_TICKS);
     register(
+        "fire_extinguisher_placed_fire_extinguisher_keeps_item_data",
+        FIRE_EXTINGUISHER_TESTS::testPlacedFireExtinguisherKeepsItemData,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_extinguisher_placed_copper_fire_extinguisher_keeps_item_data",
+        FIRE_EXTINGUISHER_TESTS::testPlacedCopperFireExtinguisherKeepsItemData,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_extinguisher_fire_extinguisher_without_item_data_drops_new",
+        FIRE_EXTINGUISHER_TESTS::testFireExtinguisherWithoutItemDataDropsNew,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_extinguisher_spray_on_mob_respects_cooldown",
+        FIRE_EXTINGUISHER_TESTS::testSprayOnMobRespectsCooldown,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_extinguisher_spray_only_chills_other_players",
+        FIRE_EXTINGUISHER_TESTS::testSprayOnlyChillsOtherPlayers,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hose_connects_and_disconnects",
+        FIRE_HOSE_TESTS::testConnectsAndDisconnects,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hose_sneaking_connects",
+        FIRE_HOSE_TESTS::testSneakingConnects,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hose_holds_until_length_is_exceeded",
+        FIRE_HOSE_TESTS::testHoldsUntilLengthIsExceeded,
+        STRUCTURE_3X3X3,
+        FireHoseTestHelper.TIMEOUT_TICKS);
+    register(
+        "fire_hose_rejects_second_player",
+        FIRE_HOSE_TESTS::testRejectsSecondPlayer,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hose_disconnects_outside_of_hands",
+        FIRE_HOSE_TESTS::testDisconnectsOutsideOfHands,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hose_disconnects_from_missing_hydrant",
+        FIRE_HOSE_TESTS::testDisconnectsFromMissingHydrant,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hose_disconnects_for_other_player",
+        FIRE_HOSE_TESTS::testDisconnectsForOtherPlayer,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hose_hydrant_heals_itself",
+        FIRE_HOSE_TESTS::testHydrantHealsItself,
+        STRUCTURE_3X3X3,
+        FireHoseTestHelper.TIMEOUT_TICKS);
+    register(
+        "fire_hose_use_requires_connection",
+        FIRE_HOSE_TESTS::testUseRequiresConnection,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hose_sneaking_switches_mode",
+        FIRE_HOSE_TESTS::testSneakingSwitchesMode,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hose_jet_extinguishes_only_within_range",
+        FIRE_HOSE_TESTS::testJetExtinguishesOnlyWithinRange,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS,
+        DEFAULT_ENVIRONMENT,
+        true);
+    register(
+        "fire_hose_spray_extinguishes_only_within_range",
+        FIRE_HOSE_TESTS::testSprayExtinguishesOnlyWithinRange,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS,
+        DEFAULT_ENVIRONMENT,
+        true);
+    register(
+        "fire_hose_spray_soaks_ground",
+        FIRE_HOSE_TESTS::testSpraySoaksGround,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS,
+        DEFAULT_ENVIRONMENT,
+        true);
+    register(
+        "fire_hose_spray_grows_crops_by_chance",
+        FIRE_HOSE_TESTS::testSprayGrowsCropsByChance,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS,
+        DEFAULT_ENVIRONMENT,
+        true);
+    register(
+        "fire_hose_jet_fills_cauldron",
+        FIRE_HOSE_TESTS::testJetFillsCauldron,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS,
+        DEFAULT_ENVIRONMENT,
+        true);
+    register(
+        "fire_hose_jet_pushes_and_puts_out_mob",
+        FIRE_HOSE_TESTS::testJetPushesAndPutsOutMob,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hose_jet_pushes_player_steadily",
+        FIRE_HOSE_TESTS::testJetPushesPlayerSteadily,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hose_jet_hurts_blaze",
+        FIRE_HOSE_TESTS::testJetHurtsBlaze,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
         "fire_hydrant_refills_used_fire_extinguisher",
         FIRE_HYDRANT_TESTS::testRefillsUsedFireExtinguisher,
         STRUCTURE_3X3X3,
@@ -265,6 +483,21 @@ public final class ModGameTests {
     register(
         "fire_hydrant_refill_can_be_disabled",
         FIRE_HYDRANT_TESTS::testRefillCanBeDisabled,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hydrant_fills_bucket_from_stack",
+        FIRE_HYDRANT_TESTS::testFillsBucketFromStack,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hydrant_fills_bottle",
+        FIRE_HYDRANT_TESTS::testFillsBottle,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_hydrant_water_source_can_be_disabled",
+        FIRE_HYDRANT_TESTS::testWaterSourceCanBeDisabled,
         STRUCTURE_3X3X3,
         DEFAULT_MAX_TICKS);
     register(
@@ -290,6 +523,11 @@ public final class ModGameTests {
     register(
         "fire_sprinkler_extinguishes_fire_at_horizontal_offset",
         FIRE_SPRINKLER_TESTS::testExtinguishesFireAtHorizontalOffset,
+        STRUCTURE_3X3X3,
+        DEFAULT_MAX_TICKS);
+    register(
+        "fire_sprinkler_waters_farmland",
+        FIRE_SPRINKLER_TESTS::testWatersFarmland,
         STRUCTURE_3X3X3,
         DEFAULT_MAX_TICKS);
     register(
@@ -423,6 +661,11 @@ public final class ModGameTests {
         STRUCTURE_1X1X1,
         DEFAULT_MAX_TICKS);
     register(
+        "loot_tables_fire_cabinet_drop",
+        LOOT_TABLES_TESTS::testFireCabinetDrop,
+        STRUCTURE_1X1X1,
+        DEFAULT_MAX_TICKS);
+    register(
         "mod_block_items_fire_extinguisher_item",
         MOD_BLOCK_ITEMS_TESTS::testFireExtinguisherItem,
         STRUCTURE_1X1X1,
@@ -550,6 +793,11 @@ public final class ModGameTests {
     register(
         "mod_block_items_fire_hydrant_item",
         MOD_BLOCK_ITEMS_TESTS::testFireHydrantItem,
+        STRUCTURE_1X1X1,
+        DEFAULT_MAX_TICKS);
+    register(
+        "mod_block_items_fire_cabinet_item",
+        MOD_BLOCK_ITEMS_TESTS::testFireCabinetItem,
         STRUCTURE_1X1X1,
         DEFAULT_MAX_TICKS);
     register(
@@ -683,6 +931,11 @@ public final class ModGameTests {
         STRUCTURE_1X1X1,
         DEFAULT_MAX_TICKS);
     register(
+        "mod_blocks_fire_cabinet_block",
+        MOD_BLOCKS_TESTS::testFireCabinetBlock,
+        STRUCTURE_1X1X1,
+        DEFAULT_MAX_TICKS);
+    register(
         "mod_items_fire_axe_item",
         MOD_ITEMS_TESTS::testFireAxeItem,
         STRUCTURE_1X1X1,
@@ -728,6 +981,11 @@ public final class ModGameTests {
         STRUCTURE_1X1X1,
         DEFAULT_MAX_TICKS);
     register(
+        "mod_items_fire_hose_item",
+        MOD_ITEMS_TESTS::testFireHoseItem,
+        STRUCTURE_1X1X1,
+        DEFAULT_MAX_TICKS);
+    register(
         "recipes_all_recipes_load",
         RECIPES_TESTS::testAllRecipesLoad,
         STRUCTURE_3X3X3,
@@ -770,13 +1028,25 @@ public final class ModGameTests {
           testEntry.testFunction().getId(),
           new FunctionGameTestInstance(
               testEntry.testFunction().key(),
-              new TestData<>(environment, testEntry.structure(), testEntry.maxTicks(), 0, true)));
+              new TestData<>(
+                  environment,
+                  Level.OVERWORLD,
+                  testEntry.structure(),
+                  testEntry.maxTicks(),
+                  0,
+                  true,
+                  Rotation.NONE,
+                  false,
+                  1,
+                  1,
+                  testEntry.skyAccess(),
+                  0)));
     }
   }
 
   private static void register(
       String name, Consumer<GameTestHelper> testFunction, Identifier structure, int maxTicks) {
-    register(name, testFunction, structure, maxTicks, DEFAULT_ENVIRONMENT);
+    register(name, testFunction, structure, maxTicks, DEFAULT_ENVIRONMENT, false);
   }
 
   private static void register(
@@ -784,15 +1054,21 @@ public final class ModGameTests {
       Consumer<GameTestHelper> testFunction,
       Identifier structure,
       int maxTicks,
-      Identifier environment) {
+      Identifier environment,
+      boolean skyAccess) {
     TEST_ENTRIES.add(
         new TestEntry(
-            TEST_FUNCTIONS.register(name, () -> testFunction), structure, maxTicks, environment));
+            TEST_FUNCTIONS.register(name, () -> testFunction),
+            structure,
+            maxTicks,
+            environment,
+            skyAccess));
   }
 
   private record TestEntry(
       DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> testFunction,
       Identifier structure,
       int maxTicks,
-      Identifier environment) {}
+      Identifier environment,
+      boolean skyAccess) {}
 }

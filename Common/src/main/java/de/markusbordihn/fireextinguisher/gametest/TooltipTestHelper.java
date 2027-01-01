@@ -23,8 +23,10 @@ import de.markusbordihn.fireextinguisher.Constants;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -47,8 +49,13 @@ public class TooltipTestHelper {
       testedItems++;
       for (TooltipFlag tooltipFlag : List.of(TooltipFlag.NORMAL, TooltipFlag.ADVANCED)) {
         try {
-          if (new ItemStack(item).getTooltipLines(tooltipContext, null, tooltipFlag).isEmpty()) {
+          List<Component> tooltipLines =
+              new ItemStack(item).getTooltipLines(tooltipContext, null, tooltipFlag);
+          if (tooltipLines.isEmpty()) {
             failedItems.add(itemId + " has no tooltip lines");
+          }
+          if (needsFireHelmet(itemId.getPath()) && !mentionsFireHelmet(tooltipLines)) {
+            failedItems.add(itemId + " does not mention the required helmet");
           }
         } catch (RuntimeException | LinkageError e) {
           failedItems.add(itemId + " throws " + e);
@@ -67,5 +74,18 @@ public class TooltipTestHelper {
     }
 
     helper.succeed();
+  }
+
+  private static boolean needsFireHelmet(String itemName) {
+    return itemName.startsWith("fire_boots")
+        || itemName.startsWith("fire_leggings")
+        || itemName.startsWith("fire_chestplate");
+  }
+
+  private static boolean mentionsFireHelmet(List<Component> tooltipLines) {
+    String tooltip =
+        tooltipLines.stream().map(Component::getString).collect(Collectors.joining(" "));
+    return tooltip.contains(
+        Component.translatable(Constants.TEXT_PREFIX + "fire_armor_helmet_required").getString());
   }
 }

@@ -144,5 +144,9 @@ public class ModBlocks {
         BuiltInRegistries.BLOCK,
         Constants.MOD_ID_PREFIX + FireHydrantBlock.ID,
         FireStationBlocks.FIRE_HYDRANT);
+    Registry.register(
+        BuiltInRegistries.BLOCK,
+        Constants.MOD_ID_PREFIX + FireCabinetBlock.ID,
+        FireStationBlocks.FIRE_CABINET);
   }
 }
