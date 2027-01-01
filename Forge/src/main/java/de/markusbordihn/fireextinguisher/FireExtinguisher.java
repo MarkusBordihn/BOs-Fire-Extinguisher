@@ -22,6 +22,9 @@ package de.markusbordihn.fireextinguisher;
 import cpw.mods.modlauncher.Launcher;
 import cpw.mods.modlauncher.api.IEnvironment;
 import de.markusbordihn.fireextinguisher.block.ModBlocks;
+import de.markusbordihn.fireextinguisher.block.entity.BlockEntityTypes;
+import de.markusbordihn.fireextinguisher.block.entity.ModBlockEntityTypes;
+import de.markusbordihn.fireextinguisher.client.renderer.ClientRenderer;
 import de.markusbordihn.fireextinguisher.config.Config;
 import de.markusbordihn.fireextinguisher.debug.DebugManager;
 import de.markusbordihn.fireextinguisher.gametest.ModGameTests;
@@ -32,6 +35,7 @@ import de.markusbordihn.fireextinguisher.tabs.ModTabs;
 import java.util.Optional;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -63,6 +67,11 @@ public class FireExtinguisher {
     log.info("{} Blocks ...", Constants.LOG_REGISTER_PREFIX);
     ModBlocks.BLOCKS.register(modBusGroup);
 
+    log.info("{} Block Entity Types ...", Constants.LOG_REGISTER_PREFIX);
+    ModBlockEntityTypes.BLOCK_ENTITY_TYPES.register(modBusGroup);
+    BlockEntityTypes.register(
+        ModBlockEntityTypes.FIRE_CABINET, ModBlockEntityTypes.FIRE_EXTINGUISHER);
+
     log.info("{} Block Items ...", Constants.LOG_REGISTER_PREFIX);
     ModBlockItems.ITEMS.register(modBusGroup);
 
@@ -77,5 +86,10 @@ public class FireExtinguisher {
 
     log.debug("{} Game Test Functions ...", Constants.LOG_REGISTER_PREFIX);
     ModGameTests.register(modBusGroup);
+
+    if (FMLEnvironment.dist.isClient()) {
+      log.info("{} Item Properties ...", Constants.LOG_REGISTER_PREFIX);
+      ClientRenderer.registerItemProperties();
+    }
   }
 }

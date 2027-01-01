@@ -22,6 +22,7 @@ package de.markusbordihn.fireextinguisher.gametest;
 import de.markusbordihn.fireextinguisher.config.FireExtinguisherConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -29,6 +30,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.BlockHitResult;
@@ -77,6 +80,47 @@ public class FireHydrantTestHelper {
     Player player = playerHolding(helper, itemStack);
     InteractionResult result = useHydrant(helper, player, itemStack);
     helper.assertTrue(result == InteractionResult.PASS, "Fire hydrant reacted to a stick");
+  }
+
+  public static void testFillsBucketFromStack(GameTestHelper helper, Block fireHydrant) {
+    helper.setBlock(HYDRANT_POS, fireHydrant);
+    ItemStack buckets = new ItemStack(Items.BUCKET, 16);
+    Player player = playerHolding(helper, buckets);
+    InteractionResult result = useHydrant(helper, player, buckets);
+    helper.assertTrue(result.consumesAction(), "Fire hydrant ignored the bucket");
+    helper.assertTrue(
+        player.getInventory().countItem(Items.BUCKET) == 15, "Expected 15 empty buckets");
+    helper.assertTrue(
+        player.getInventory().countItem(Items.WATER_BUCKET) == 1, "Expected one water bucket");
+  }
+
+  public static void testFillsBottle(GameTestHelper helper, Block fireHydrant) {
+    helper.setBlock(HYDRANT_POS, fireHydrant);
+    ItemStack emptyBottle = new ItemStack(Items.GLASS_BOTTLE);
+    Player player = playerHolding(helper, emptyBottle);
+    useHydrant(helper, player, emptyBottle);
+    ItemStack filledBottle = player.getMainHandItem();
+    helper.assertTrue(
+        filledBottle.is(Items.POTION)
+            && filledBottle
+                .getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
+                .is(Potions.WATER),
+        "Expected a water bottle but found " + filledBottle);
+  }
+
+  public static void testWaterSourceCanBeDisabled(GameTestHelper helper, Block fireHydrant) {
+    boolean waterSourceEnabled = FireExtinguisherConfig.fireHydrantWaterSourceEnabled;
+    try {
+      FireExtinguisherConfig.fireHydrantWaterSourceEnabled = false;
+      helper.setBlock(HYDRANT_POS, fireHydrant);
+      ItemStack bucket = new ItemStack(Items.BUCKET);
+      Player player = playerHolding(helper, bucket);
+      helper.assertTrue(
+          useHydrant(helper, player, bucket) == InteractionResult.PASS,
+          "Disabled water source still filled the bucket");
+    } finally {
+      FireExtinguisherConfig.fireHydrantWaterSourceEnabled = waterSourceEnabled;
+    }
   }
 
   private static Player playerHolding(GameTestHelper helper, ItemStack itemStack) {

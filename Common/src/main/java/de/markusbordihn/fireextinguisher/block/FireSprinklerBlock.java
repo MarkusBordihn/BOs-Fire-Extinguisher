@@ -21,6 +21,7 @@ package de.markusbordihn.fireextinguisher.block;
 
 import de.markusbordihn.fireextinguisher.config.FireExtinguisherConfig;
 import de.markusbordihn.fireextinguisher.utils.FireDetection;
+import de.markusbordihn.fireextinguisher.utils.Watering;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -129,8 +130,41 @@ public class FireSprinklerBlock extends AbstractFireAlarmSignalBlock {
   }
 
   @Override
+  protected void onPowered(ServerLevel serverLevel, BlockPos blockPos, BlockState blockState) {
+    double x = blockPos.getX() + 0.5;
+    double y = blockPos.getY() + 0.5;
+    double z = blockPos.getZ() + 0.5;
+    serverLevel.sendParticles(ParticleTypes.CLOUD, x, y, z, 25, 0.2, 0.1, 0.2, 0.15);
+    serverLevel.sendParticles(ParticleTypes.SPLASH, x, y, z, 60, 0.5, 0.2, 0.5, 0);
+    serverLevel.playSound(
+        null, blockPos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.6F, 1.2F);
+  }
+
+  @Override
+  protected void poweredSoundTick(
+      BlockState blockState,
+      ServerLevel serverLevel,
+      BlockPos blockPos,
+      boolean isPowered,
+      RandomSource random) {
+    if (isPowered) {
+      serverLevel.playSound(
+          null, blockPos, SoundEvents.WEATHER_RAIN, SoundSource.BLOCKS, 0.6F, 0.7F);
+    }
+  }
+
+  @Override
   protected void actionTick(
       BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource random) {
     stopFire(serverLevel, blockPos);
+    if (FireExtinguisherConfig.fireSprinklerWateringEnabled) {
+      Watering.waterPlantsWithin(
+          serverLevel,
+          blockPos,
+          FireExtinguisherConfig.fireSprinklerRadiusX,
+          FireExtinguisherConfig.fireSprinklerRadiusY,
+          FireExtinguisherConfig.fireSprinklerRadiusZ,
+          wateredPos -> true);
+    }
   }
 }

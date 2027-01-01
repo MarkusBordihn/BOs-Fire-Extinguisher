@@ -55,4 +55,8 @@ public class FireAlarmSignalTest {
     FireAlarmSignalTestHelper.testSwitchTogglesRedstoneSignal(
         helper, ModBlocks.FIRE_ALARM_SWITCH_JP.get());
   }
+
+  public void testLightReleasesDustWiring(GameTestHelper helper) {
+    FireAlarmSignalTestHelper.testReleasesDustWiring(helper, ModBlocks.FIRE_ALARM_LIGHT.get());
+  }
 }

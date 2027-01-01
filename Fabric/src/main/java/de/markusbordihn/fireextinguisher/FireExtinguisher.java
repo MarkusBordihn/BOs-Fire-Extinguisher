@@ -20,6 +20,7 @@
 package de.markusbordihn.fireextinguisher;
 
 import de.markusbordihn.fireextinguisher.block.ModBlocks;
+import de.markusbordihn.fireextinguisher.block.entity.ModBlockEntityTypes;
 import de.markusbordihn.fireextinguisher.commands.manager.CommandManager;
 import de.markusbordihn.fireextinguisher.config.Config;
 import de.markusbordihn.fireextinguisher.debug.DebugManager;
@@ -56,6 +57,9 @@ public class FireExtinguisher implements ModInitializer {
 
     log.info("{} Blocks ...", Constants.LOG_REGISTER_PREFIX);
     ModBlocks.registerModBlocks();
+
+    log.info("{} Block Entity Types ...", Constants.LOG_REGISTER_PREFIX);
+    ModBlockEntityTypes.registerModBlockEntityTypes();
 
     log.info("{} Block Items ...", Constants.LOG_REGISTER_PREFIX);
     ModBlockItems.registerModBlockItems();

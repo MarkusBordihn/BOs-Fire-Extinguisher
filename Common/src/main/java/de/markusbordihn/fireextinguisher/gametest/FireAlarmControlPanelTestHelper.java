@@ -19,6 +19,7 @@
 
 package de.markusbordihn.fireextinguisher.gametest;
 
+import de.markusbordihn.fireextinguisher.alarm.FireAlarmNetwork;
 import de.markusbordihn.fireextinguisher.block.AbstractFireAlarmSignalBlock;
 import de.markusbordihn.fireextinguisher.config.FireExtinguisherConfig;
 import net.minecraft.core.BlockPos;
@@ -28,6 +29,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 
 public class FireAlarmControlPanelTestHelper {
@@ -42,6 +44,9 @@ public class FireAlarmControlPanelTestHelper {
   private static final BlockPos DETECTOR_POS = new BlockPos(1, 1, 2);
   private static final BlockPos FIRE_POS = new BlockPos(2, 1, 2);
   private static final BlockPos SWITCH_POS = new BlockPos(2, 1, 1);
+  private static final BlockPos DUST_POS = new BlockPos(2, 2, 1);
+  private static final BlockPos DUST_SOURCE_POS = new BlockPos(2, 2, 2);
+  private static final BlockPos DUST_LIGHT_POS = new BlockPos(2, 2, 0);
   private static final BlockPos OUT_OF_RANGE_PANEL_POS = new BlockPos(0, 2, 1);
   private static final BlockPos OUT_OF_RANGE_BELL_POS = new BlockPos(2, 2, 1);
   private static final BlockPos OUT_OF_RANGE_REDSTONE_POS = new BlockPos(0, 2, 0);
@@ -67,14 +72,7 @@ public class FireAlarmControlPanelTestHelper {
       GameTestHelper helper, Block controlPanel, Block alarmBell, Block smokeDetector) {
     isolatePanelFromNeighbourTests();
     placePanelAndBell(helper, controlPanel, alarmBell);
-    helper.setBlock(DETECTOR_POS.below(), Blocks.STONE);
-    helper.setBlock(FIRE_POS.below(), Blocks.NETHERRACK);
-    helper.setBlock(
-        DETECTOR_POS,
-        smokeDetector
-            .defaultBlockState()
-            .setValue(FaceAttachedHorizontalDirectionalBlock.FACE, AttachFace.FLOOR));
-    helper.setBlock(FIRE_POS, Blocks.FIRE);
+    placeDetectorNextToFire(helper, smokeDetector);
     helper
         .startSequence()
         .thenExecuteAfter(
@@ -90,6 +88,61 @@ public class FireAlarmControlPanelTestHelper {
               assertPowered(helper, DETECTOR_POS, false);
               assertPanelAndBellPowered(helper, false);
             })
+        .thenExecute(() -> removePanelBeforeRadiusIsRestored(helper, PANEL_POS))
+        .thenSucceed();
+  }
+
+  public static void testPanelAndLightOnSameDustAreReleased(
+      GameTestHelper helper, Block controlPanel, Block alarmLight) {
+    isolatePanelFromNeighbourTests();
+    helper.setBlock(PANEL_POS.south(), Blocks.STONE);
+    helper.setBlock(PANEL_POS, GameTestHelpers.wallMountedFacingNorth(controlPanel));
+    helper.setBlock(DUST_POS.below(), Blocks.STONE);
+    helper.setBlock(DUST_POS, Blocks.REDSTONE_WIRE);
+    helper.setBlock(DUST_LIGHT_POS.below(), Blocks.STONE);
+    helper.setBlock(
+        DUST_LIGHT_POS,
+        alarmLight
+            .defaultBlockState()
+            .setValue(FaceAttachedHorizontalDirectionalBlock.FACE, AttachFace.FLOOR));
+    helper.setBlock(DUST_SOURCE_POS, Blocks.REDSTONE_BLOCK);
+    helper
+        .startSequence()
+        .thenExecuteAfter(
+            10,
+            () -> {
+              assertPowered(helper, PANEL_POS, true);
+              assertPowered(helper, DUST_LIGHT_POS, true);
+            })
+        .thenExecute(() -> helper.destroyBlock(DUST_SOURCE_POS))
+        .thenExecuteAfter(
+            2 * AbstractFireAlarmSignalBlock.ACTION_TICK_INTERVAL + 10,
+            () -> {
+              assertPowered(helper, PANEL_POS, false);
+              assertPowered(helper, DUST_LIGHT_POS, false);
+              helper.assertBlockProperty(DUST_POS, RedstoneWireBlock.POWER, 0);
+            })
+        .thenExecute(() -> removePanelBeforeRadiusIsRestored(helper, PANEL_POS))
+        .thenSucceed();
+  }
+
+  public static void testSmokeDetectorRestoresAlarmAfterRestart(
+      GameTestHelper helper, Block controlPanel, Block alarmBell, Block smokeDetector) {
+    isolatePanelFromNeighbourTests();
+    placePanelAndBell(helper, controlPanel, alarmBell);
+    placeDetectorNextToFire(helper, smokeDetector);
+    helper
+        .startSequence()
+        .thenExecuteAfter(20, () -> assertPanelAndBellPowered(helper, true))
+        .thenExecute(
+            () ->
+                FireAlarmNetwork.deactivateSource(
+                    helper.getLevel(), helper.absolutePos(DETECTOR_POS)))
+        .thenExecute(() -> assertPanelAndBellPowered(helper, false))
+        .thenExecuteAfter(
+            AbstractFireAlarmSignalBlock.ACTION_TICK_INTERVAL + 5,
+            () -> assertPanelAndBellPowered(helper, true))
+        .thenExecute(() -> helper.setBlock(FIRE_POS, Blocks.AIR))
         .thenExecute(() -> removePanelBeforeRadiusIsRestored(helper, PANEL_POS))
         .thenSucceed();
   }
@@ -182,6 +235,17 @@ public class FireAlarmControlPanelTestHelper {
 
   private static void disableLatching() {
     FireExtinguisherConfig.fireAlarmControlPanelLatching = false;
+  }
+
+  private static void placeDetectorNextToFire(GameTestHelper helper, Block smokeDetector) {
+    helper.setBlock(DETECTOR_POS.below(), Blocks.STONE);
+    helper.setBlock(FIRE_POS.below(), Blocks.NETHERRACK);
+    helper.setBlock(
+        DETECTOR_POS,
+        smokeDetector
+            .defaultBlockState()
+            .setValue(FaceAttachedHorizontalDirectionalBlock.FACE, AttachFace.FLOOR));
+    helper.setBlock(FIRE_POS, Blocks.FIRE);
   }
 
   private static void placePanelAndBell(

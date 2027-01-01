@@ -1,0 +1,121 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "open": "false"
+      },
+      "apply": {
+        "model": "fire_extinguisher:block/fire_cabinet"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "open": "true"
+      },
+      "apply": {
+        "model": "fire_extinguisher:block/fire_cabinet_open"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "hose": "true"
+      },
+      "apply": {
+        "model": "fire_extinguisher:block/fire_cabinet_hose"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "false"
+      },
+      "apply": {
+        "model": "fire_extinguisher:block/fire_cabinet",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "open": "true"
+      },
+      "apply": {
+        "model": "fire_extinguisher:block/fire_cabinet_open",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "hose": "true"
+      },
+      "apply": {
+        "model": "fire_extinguisher:block/fire_cabinet_hose",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "false"
+      },
+      "apply": {
+        "model": "fire_extinguisher:block/fire_cabinet",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "open": "true"
+      },
+      "apply": {
+        "model": "fire_extinguisher:block/fire_cabinet_open",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "hose": "true"
+      },
+      "apply": {
+        "model": "fire_extinguisher:block/fire_cabinet_hose",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "false"
+      },
+      "apply": {
+        "model": "fire_extinguisher:block/fire_cabinet",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "open": "true"
+      },
+      "apply": {
+        "model": "fire_extinguisher:block/fire_cabinet_open",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "hose": "true"
+      },
+      "apply": {
+        "model": "fire_extinguisher:block/fire_cabinet_hose",
+        "y": 270
+      }
+    }
+  ]
+}
