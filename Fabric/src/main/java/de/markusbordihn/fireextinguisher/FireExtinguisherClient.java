@@ -24,11 +24,24 @@ import de.markusbordihn.fireextinguisher.block.FireAlarmBlocks;
 import de.markusbordihn.fireextinguisher.block.FireExtinguisherBlocks;
 import de.markusbordihn.fireextinguisher.block.FireExtinguisherSignBlocks;
 import de.markusbordihn.fireextinguisher.block.FireStationBlocks;
+import de.markusbordihn.fireextinguisher.block.entity.BlockEntityTypes;
+import de.markusbordihn.fireextinguisher.client.renderer.FireCabinetRenderer;
+import de.markusbordihn.fireextinguisher.client.renderer.FireHoseLineRenderer;
+import de.markusbordihn.fireextinguisher.client.renderer.FireHoseNozzleProperty;
+import de.markusbordihn.fireextinguisher.client.renderer.FireHosePose;
+import de.markusbordihn.fireextinguisher.hose.FireHoseSpray;
+import de.markusbordihn.fireextinguisher.mixin.GameRendererAccessor;
 import de.markusbordihn.fireextinguisher.tabs.ModTabs;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldExtractionContext;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Camera;
+import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -83,5 +96,26 @@ public class FireExtinguisherClient implements ClientModInitializer {
 
     BlockRenderLayerMap.putBlock(FireStationBlocks.FIRE_POLE, ChunkSectionLayer.CUTOUT);
     BlockRenderLayerMap.putBlock(FireStationBlocks.FIRE_HYDRANT, ChunkSectionLayer.CUTOUT);
+    BlockRenderLayerMap.putBlock(FireStationBlocks.FIRE_CABINET, ChunkSectionLayer.CUTOUT);
+
+    log.info("{} Renderer ...", Constants.LOG_REGISTER_PREFIX);
+    BlockEntityRenderers.register(BlockEntityTypes.fireCabinet(), FireCabinetRenderer::new);
+    SelectItemModelProperties.ID_MAPPER.put(
+        FireHoseNozzleProperty.ID, FireHoseNozzleProperty.TYPE);
+    FireHoseSpray.setNozzleView(
+        FireHosePose::isSeenInFirstPerson, FireHosePose::getThirdPersonNozzleTip);
+    WorldRenderEvents.END_EXTRACTION.register(FireExtinguisherClient::submitHoseLines);
+  }
+
+  private static void submitHoseLines(WorldExtractionContext context) {
+    GameRenderer gameRenderer = context.gameRenderer();
+    Camera camera = context.camera();
+    float partialTick = context.tickCounter().getGameTimeDeltaPartialTick(true);
+    FireHoseLineRenderer.submit(
+        gameRenderer.getSubmitNodeStorage(),
+        camera,
+        partialTick,
+        ((GameRendererAccessor) gameRenderer)
+            .fireExtinguisher$getFieldOfView(camera, partialTick, true));
   }
 }

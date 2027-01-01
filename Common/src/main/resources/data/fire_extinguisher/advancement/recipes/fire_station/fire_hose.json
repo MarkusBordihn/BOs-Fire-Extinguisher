@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_white_wool": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:white_wool"]
+          }
+        ]
+      }
+    },
+    "has_gold_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:gold_ingot"]
+          }
+        ]
+      }
+    },
+    "has_fire_hydrant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fire_extinguisher:fire_hydrant"]
+          }
+        ]
+      }
+    },
+    "has_fire_hose": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["fire_extinguisher:fire_hose"]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [["has_white_wool", "has_gold_ingot", "has_fire_hydrant", "has_fire_hose"]],
+  "rewards": {
+    "recipes": ["fire_extinguisher:fire_hose"]
+  }
+}

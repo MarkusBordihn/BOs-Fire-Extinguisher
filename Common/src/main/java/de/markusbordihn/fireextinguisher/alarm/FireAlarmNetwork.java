@@ -156,6 +156,14 @@ public class FireAlarmNetwork {
         blockState -> blockState.getBlock() instanceof FireAlarmControlPanelBlock);
   }
 
+  public static List<BlockPos> findActivePanelsCovering(
+      ServerLevel serverLevel, BlockPos blockPos) {
+    resetIfServerChanged(serverLevel);
+    return positions(activePanels, serverLevel).stream()
+        .filter(panelPos -> isWithinPanelRadius(panelPos, blockPos))
+        .toList();
+  }
+
   public static boolean hasActiveSourceWithin(ServerLevel serverLevel, BlockPos panelPos) {
     resetIfServerChanged(serverLevel);
     return hasActiveEntryWithin(

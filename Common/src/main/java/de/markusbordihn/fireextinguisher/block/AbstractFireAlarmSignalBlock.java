@@ -60,9 +60,13 @@ public abstract class AbstractFireAlarmSignalBlock extends FaceAttachedHorizonta
     return Boolean.TRUE.equals(blockState.getValue(POWERED)) ? 15 : 2;
   }
 
-  private static boolean isAlarmNetworkOutput(BlockState blockState) {
+  static boolean isAlarmNetworkOutput(BlockState blockState) {
     return blockState.getBlock() instanceof AbstractFireAlarmSignalBlock alarmBlock
         && alarmBlock.emitsRedstoneSignal();
+  }
+
+  static Direction getSupportDirection(BlockState blockState) {
+    return getConnectedDirection(blockState).getOpposite();
   }
 
   @Override
@@ -93,21 +97,11 @@ public abstract class AbstractFireAlarmSignalBlock extends FaceAttachedHorizonta
       return serverLevel.hasNeighborSignal(blockPos);
     }
 
-    Direction supportDirection = getConnectedDirection(blockState).getOpposite();
-    for (Direction direction : Direction.values()) {
-      if (direction == supportDirection) {
-        continue;
-      }
+    return RedstoneSignalTracer.hasExternalSignal(serverLevel, blockPos, blockState);
+  }
 
-      BlockPos neighbourPos = blockPos.relative(direction);
-      if (isAlarmNetworkOutput(serverLevel.getBlockState(neighbourPos))) {
-        continue;
-      }
-
-      if (serverLevel.getSignal(neighbourPos, direction) > 0) {
-        return true;
-      }
-    }
+  protected boolean hasOwnAlarmCause(
+      ServerLevel serverLevel, BlockPos blockPos, BlockState blockState) {
     return false;
   }
 
@@ -134,8 +128,7 @@ public abstract class AbstractFireAlarmSignalBlock extends FaceAttachedHorizonta
 
   protected void updateNeighbours(Level level, BlockPos blockPos, BlockState blockState) {
     level.updateNeighborsAt(blockPos, this);
-    level.updateNeighborsAt(
-        blockPos.relative(getConnectedDirection(blockState).getOpposite()), this);
+    level.updateNeighborsAt(blockPos.relative(getSupportDirection(blockState)), this);
   }
 
   protected void onPowered(ServerLevel serverLevel, BlockPos blockPos, BlockState blockState) {}

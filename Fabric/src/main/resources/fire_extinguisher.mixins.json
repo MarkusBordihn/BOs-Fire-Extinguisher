@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "de.markusbordihn.fireextinguisher.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "GameRendererAccessor",
+    "HumanoidModelMixin",
+    "ItemInHandRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

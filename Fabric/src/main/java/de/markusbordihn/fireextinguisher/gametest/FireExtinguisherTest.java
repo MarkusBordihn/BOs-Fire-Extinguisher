@@ -47,6 +47,27 @@ public class FireExtinguisherTest {
   }
 
   @GameTest(structure = "fire_extinguisher:gametest.3x3x3")
+  public void testPlacedFireExtinguisherKeepsItemData(GameTestHelper helper) {
+    FireExtinguisherTestHelper.testPlacedFireExtinguisherKeepsItemData(
+        helper, ModBlockItems.FIRE_EXTINGUISHER);
+    helper.succeed();
+  }
+
+  @GameTest(structure = "fire_extinguisher:gametest.3x3x3")
+  public void testPlacedCopperFireExtinguisherKeepsItemData(GameTestHelper helper) {
+    FireExtinguisherTestHelper.testPlacedFireExtinguisherKeepsItemData(
+        helper, ModBlockItems.FIRE_EXTINGUISHER_COPPER);
+    helper.succeed();
+  }
+
+  @GameTest(structure = "fire_extinguisher:gametest.3x3x3")
+  public void testFireExtinguisherWithoutItemDataDropsNew(GameTestHelper helper) {
+    FireExtinguisherTestHelper.testFireExtinguisherWithoutItemDataDropsNew(
+        helper, ModBlockItems.FIRE_EXTINGUISHER);
+    helper.succeed();
+  }
+
+  @GameTest(structure = "fire_extinguisher:gametest.3x3x3")
   public void testUseExtinguishesBurningPlayer(GameTestHelper helper) {
     FireExtinguisherTestHelper.testUseExtinguishesBurningPlayer(
         helper, ModBlockItems.FIRE_EXTINGUISHER);
@@ -63,6 +84,20 @@ public class FireExtinguisherTest {
   @GameTest(structure = "fire_extinguisher:gametest.3x3x3")
   public void testSprayOnBurningMob(GameTestHelper helper) {
     FireExtinguisherTestHelper.testSprayOnBurningMob(helper, ModBlockItems.FIRE_EXTINGUISHER);
+    helper.succeed();
+  }
+
+  @GameTest(structure = "fire_extinguisher:gametest.3x3x3")
+  public void testSprayOnMobRespectsCooldown(GameTestHelper helper) {
+    FireExtinguisherTestHelper.testSprayOnMobRespectsCooldown(
+        helper, ModBlockItems.FIRE_EXTINGUISHER);
+    helper.succeed();
+  }
+
+  @GameTest(structure = "fire_extinguisher:gametest.3x3x3")
+  public void testSprayOnlyChillsOtherPlayers(GameTestHelper helper) {
+    FireExtinguisherTestHelper.testSprayOnlyChillsOtherPlayers(
+        helper, ModBlockItems.FIRE_EXTINGUISHER);
     helper.succeed();
   }
 }

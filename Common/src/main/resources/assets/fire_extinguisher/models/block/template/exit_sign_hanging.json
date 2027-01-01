@@ -5,7 +5,7 @@
     "particle": "fire_extinguisher:block/exit_sign",
     "sign": "fire_extinguisher:block/exit_sign",
     "background": "fire_extinguisher:block/exit_background",
-    "chains": "minecraft:block/chain"
+    "chains": "minecraft:block/iron_chain"
   },
   "elements": [
     {

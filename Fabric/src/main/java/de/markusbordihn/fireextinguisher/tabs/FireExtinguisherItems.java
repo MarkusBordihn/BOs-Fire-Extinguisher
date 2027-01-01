@@ -51,6 +51,8 @@ public class FireExtinguisherItems implements DisplayItemsGenerator {
 
     output.accept(FireStationBlocks.FIRE_POLE.asItem().getDefaultInstance());
     output.accept(FireStationBlocks.FIRE_HYDRANT.asItem().getDefaultInstance());
+    output.accept(ModItems.FIRE_HOSE.getDefaultInstance());
+    output.accept(FireStationBlocks.FIRE_CABINET.asItem().getDefaultInstance());
 
     output.accept(ModItems.FIRE_AXE.getDefaultInstance());
 
