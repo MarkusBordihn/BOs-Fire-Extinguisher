@@ -16,7 +16,7 @@ minecraft {
 
   runs {
     client {
-      jvmArgs "-XX:+AllowEnhancedClassRedefinition"
+      jvmArgs "-XX:+IgnoreUnrecognizedVMOptions", "-XX:+AllowEnhancedClassRedefinition"
       workingDirectory project.file('run/client')
       property 'forge.logging.markers', 'REGISTRIES'
       property 'forge.logging.console.level', 'debug'
@@ -46,7 +46,7 @@ minecraft {
     }
 
     server {
-      jvmArgs "-XX:+AllowEnhancedClassRedefinition"
+      jvmArgs "-XX:+IgnoreUnrecognizedVMOptions", "-XX:+AllowEnhancedClassRedefinition"
       workingDirectory project.file('run/server')
       property 'forge.logging.markers', 'REGISTRIES'
       property 'forge.logging.console.level', 'debug'
@@ -118,6 +118,21 @@ tasks.withType(JavaCompile).configureEach {
 
 processResources {
   from project(":Common").sourceSets.main.resources
+}
+
+// Water and caves of the default terrain reach into the test structures.
+tasks.matching { task -> task.name == 'runGameTestServer' }.configureEach {
+  doFirst {
+    File serverProperties = project.file('run/gametestserver/server.properties')
+    Properties properties = new Properties()
+    if (serverProperties.isFile()) {
+      serverProperties.withInputStream { stream -> properties.load(stream) }
+    }
+    properties.setProperty('level-type', 'minecraft:flat')
+    properties.setProperty('level-name', 'gametest_flat')
+    serverProperties.parentFile.mkdirs()
+    serverProperties.withOutputStream { stream -> properties.store(stream, null) }
+  }
 }
 
 jar {

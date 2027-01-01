@@ -22,16 +22,20 @@ package de.markusbordihn.fireextinguisher.gametest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.piston.PistonBaseBlock;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -41,6 +45,7 @@ public class FireExtinguisherTestHelper {
   private static final BlockPos FIRE_POS = GROUND_POS.above();
   private static final BlockPos SIDE_FIRE_POS = new BlockPos(2, 1, 1);
   private static final int BURNING_TICKS = 100;
+  private static final int USED_DAMAGE_VALUE = 50;
   private static final int MAX_REMAINING_FIRE_TICKS = 2;
 
   private FireExtinguisherTestHelper() {}
@@ -76,6 +81,36 @@ public class FireExtinguisherTestHelper {
     player.setShiftKeyDown(true);
     fireExtinguisher.useOn(useOnGround(helper, player));
     helper.assertBlockPresent(Block.byItem(fireExtinguisher), GROUND_POS.above());
+    helper.assertFalse(
+        PistonBaseBlock.isPushable(
+            helper.getBlockState(GROUND_POS.above()),
+            helper.getLevel(),
+            helper.absolutePos(GROUND_POS.above()),
+            Direction.NORTH,
+            true,
+            Direction.NORTH),
+        "Piston moves the fire extinguisher");
+  }
+
+  public static void testPlacedFireExtinguisherKeepsItemData(
+      GameTestHelper helper, Item fireExtinguisher) {
+    helper.setBlock(GROUND_POS, Blocks.STONE);
+    Player player = survivalPlayerHolding(helper, fireExtinguisher);
+    ItemStack usedItem = player.getMainHandItem();
+    usedItem.setDamageValue(USED_DAMAGE_VALUE);
+    usedItem.setHoverName(Component.literal("Kitchen"));
+    ItemStack expectedDrop = usedItem.copy();
+    player.setShiftKeyDown(true);
+    fireExtinguisher.useOn(useOnGround(helper, player));
+    helper.getLevel().destroyBlock(helper.absolutePos(GROUND_POS.above()), true);
+    assertDropped(helper, expectedDrop);
+  }
+
+  public static void testFireExtinguisherWithoutItemDataDropsNew(
+      GameTestHelper helper, Item fireExtinguisher) {
+    helper.setBlock(GROUND_POS.above(), Block.byItem(fireExtinguisher));
+    helper.getLevel().destroyBlock(helper.absolutePos(GROUND_POS.above()), true);
+    assertDropped(helper, new ItemStack(fireExtinguisher));
   }
 
   public static void testUseExtinguishesBurningPlayer(
@@ -113,6 +148,43 @@ public class FireExtinguisherTestHelper {
     helper.assertTrue(pig.getHealth() < fullHealth, "Pig took no damage");
     helper.assertTrue(itemStack.getDamageValue() == 1, "Spraying a mob used no durability");
     assertCooldownStarted(helper, player, fireExtinguisher);
+  }
+
+  public static void testSprayOnMobRespectsCooldown(GameTestHelper helper, Item fireExtinguisher) {
+    Pig pig = helper.spawn(EntityType.PIG, FIRE_POS);
+    Player player = survivalPlayerHolding(helper, fireExtinguisher);
+    ItemStack itemStack = player.getMainHandItem();
+    fireExtinguisher.interactLivingEntity(itemStack, player, pig, InteractionHand.MAIN_HAND);
+    fireExtinguisher.interactLivingEntity(itemStack, player, pig, InteractionHand.MAIN_HAND);
+    helper.assertTrue(itemStack.getDamageValue() == 1, "Spraying a mob ignored the cooldown");
+  }
+
+  public static void testSprayOnlyChillsOtherPlayers(GameTestHelper helper, Item fireExtinguisher) {
+    Player target = helper.makeMockSurvivalPlayer();
+    target.setRemainingFireTicks(BURNING_TICKS);
+    Player player = survivalPlayerHolding(helper, fireExtinguisher);
+    fireExtinguisher.interactLivingEntity(
+        player.getMainHandItem(), player, target, InteractionHand.MAIN_HAND);
+    helper.assertTrue(
+        target.getRemainingFireTicks() <= MAX_REMAINING_FIRE_TICKS, "Player is still burning");
+    helper.assertTrue(target.getTicksFrozen() == 0, "Spraying chilled a burning player");
+
+    target.clearFire();
+    Player secondPlayer = survivalPlayerHolding(helper, fireExtinguisher);
+    fireExtinguisher.interactLivingEntity(
+        secondPlayer.getMainHandItem(), secondPlayer, target, InteractionHand.MAIN_HAND);
+    helper.assertTrue(target.getTicksFrozen() > 0, "Spraying did not chill another player");
+    helper.assertFalse(target.isFullyFrozen(), "Spraying causes freeze damage to another player");
+    helper.assertTrue(
+        target.getActiveEffects().isEmpty(), "Spraying added effects to another player");
+  }
+
+  private static void assertDropped(GameTestHelper helper, ItemStack itemStack) {
+    AABB dropArea = new AABB(helper.absolutePos(GROUND_POS.above())).inflate(1.5);
+    helper.assertTrue(
+        helper.getLevel().getEntitiesOfClass(ItemEntity.class, dropArea).stream()
+            .anyMatch(itemEntity -> ItemStack.matches(itemEntity.getItem(), itemStack)),
+        "Fire extinguisher did not drop " + itemStack + " with " + itemStack.getTag());
   }
 
   private static void assertCooldownStarted(GameTestHelper helper, Player player, Item item) {

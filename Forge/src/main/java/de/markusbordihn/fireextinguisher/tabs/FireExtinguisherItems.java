@@ -47,6 +47,8 @@ public class FireExtinguisherItems implements DisplayItemsGenerator {
 
     output.accept(ModBlockItems.FIRE_POLE.get());
     output.accept(ModBlockItems.FIRE_HYDRANT.get());
+    output.accept(ModItems.FIRE_HOSE.get());
+    output.accept(ModBlockItems.FIRE_CABINET.get());
 
     output.accept(ModItems.FIRE_AXE.get());
     output.accept(ModItems.FIRE_HELMET.get());

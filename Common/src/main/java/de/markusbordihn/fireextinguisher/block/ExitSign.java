@@ -21,6 +21,7 @@ package de.markusbordihn.fireextinguisher.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -66,7 +67,7 @@ public class ExitSign extends Block {
     if (faceDirection == Direction.DOWN) {
       attachFace = AttachFace.CEILING;
     } else if (faceDirection != Direction.UP) {
-      double relativeClickLocation = context.getClickLocation().y % 1;
+      double relativeClickLocation = Mth.frac(context.getClickLocation().y);
       if (relativeClickLocation < 0.2) {
         attachFace = AttachFace.FLOOR;
       } else if (relativeClickLocation > 0.8) {

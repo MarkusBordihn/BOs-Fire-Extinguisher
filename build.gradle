@@ -4,7 +4,7 @@ buildscript {
   // The toolkit is only published to Maven Local, so its client test plugin stays optional and a
   // machine without it still builds and runs the game tests.
   String toolkitPluginModule = "client_runtime_interface_toolkit-gradle-plugin-${minecraft_version}"
-  String toolkitPluginVersion = '2.4.0'
+  String toolkitPluginVersion = '2.6.0'
   File toolkitPluginDirectory = new File(
       System.getProperty('maven.repo.local', "${System.getProperty('user.home')}/.m2/repository"),
       "de/markusbordihn/clientruntimeinterfacetoolkit/${toolkitPluginModule}/${toolkitPluginVersion}")
@@ -94,8 +94,21 @@ def ghostRefScript = file("${findProperty('ghostRefIndex')}/gradle/ghost-ref-min
 if (ghostRefScript.isFile()) apply from: ghostRefScript
 
 subprojects {
-  tasks.matching { task -> task.name == 'modrinth' }.configureEach {
-    mustRunAfter rootProject.tasks.named('fullCheck')
+  tasks.matching { it.name in ['runGameTest', 'runGameTestServer'] }.configureEach {
+    mustRunAfter ':Common:check', ':Fabric:check', ':Forge:check', ':verifyProductionJars'
+  }
+  tasks.matching { it.name == 'clientTest' }.configureEach {
+    mustRunAfter ':allGameTests'
+  }
+  tasks.matching { it.name in ['modrinth', 'curseforge'] }.configureEach {
+    mustRunAfter ':fullCheck'
+    if (clientRuntimeTestPluginAvailable) {
+      mustRunAfter ':clientTestReport'
+    }
+    // With --continue the uploads would still run after a failed test.
+    onlyIf('no task of this build failed') {
+      !gradle.taskGraph.allTasks.any { task -> task.state.failure != null }
+    }
   }
   tasks.matching { task -> task.name == 'curseforge' }.configureEach {
     mustRunAfter rootProject.tasks.named('publishDelay')

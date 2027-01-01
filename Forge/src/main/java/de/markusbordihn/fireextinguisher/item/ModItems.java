@@ -31,6 +31,8 @@ public class ModItems {
       DeferredRegister.create(ForgeRegistries.ITEMS, Constants.MOD_ID);
   public static final RegistryObject<Item> FIRE_AXE =
       ITEMS.register(FireAxeItem.NAME, FireAxeItem::new);
+  public static final RegistryObject<Item> FIRE_HOSE =
+      ITEMS.register(FireHoseItem.NAME, TwoHandedFireHoseItem::new);
   public static final RegistryObject<Item> FIRE_HELMET =
       ITEMS.register(FireHelmetItem.NAME, FireHelmetItem::new);
   public static final RegistryObject<Item> FIRE_CHESTPLATE =

@@ -46,6 +46,24 @@ public class FireHydrantTest {
   }
 
   @GameTest(template = "gametest.3x3x3")
+  public void testFillsBucketFromStack(GameTestHelper helper) {
+    FireHydrantTestHelper.testFillsBucketFromStack(helper, ModBlocks.FIRE_HYDRANT.get());
+    helper.succeed();
+  }
+
+  @GameTest(template = "gametest.3x3x3")
+  public void testFillsBottle(GameTestHelper helper) {
+    FireHydrantTestHelper.testFillsBottle(helper, ModBlocks.FIRE_HYDRANT.get());
+    helper.succeed();
+  }
+
+  @GameTest(template = "gametest.3x3x3")
+  public void testWaterSourceCanBeDisabled(GameTestHelper helper) {
+    FireHydrantTestHelper.testWaterSourceCanBeDisabled(helper, ModBlocks.FIRE_HYDRANT.get());
+    helper.succeed();
+  }
+
+  @GameTest(template = "gametest.3x3x3")
   public void testRefillCanBeDisabled(GameTestHelper helper) {
     FireHydrantTestHelper.testRefillCanBeDisabled(
         helper, ModBlocks.FIRE_HYDRANT.get(), ModBlockItems.FIRE_EXTINGUISHER.get());

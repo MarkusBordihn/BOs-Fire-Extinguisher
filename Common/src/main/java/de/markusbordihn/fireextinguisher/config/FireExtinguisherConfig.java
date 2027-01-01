@@ -39,6 +39,7 @@ public class FireExtinguisherConfig extends Config {
   public static int fireSprinklerRadiusX = 2;
   public static int fireSprinklerRadiusY = 4;
   public static int fireSprinklerRadiusZ = 2;
+  public static boolean fireSprinklerWateringEnabled = true;
 
   public static int smokeDetectorRadiusX = 3;
   public static int smokeDetectorRadiusY = 5;
@@ -64,6 +65,13 @@ public class FireExtinguisherConfig extends Config {
   public static int firePoleSlideSpeed = 10;
 
   public static boolean fireHydrantRefillEnabled = true;
+  public static boolean fireHydrantWaterSourceEnabled = true;
+
+  public static int fireHoseLength = 8;
+  public static int fireHoseJetRange = 8;
+  public static int fireHoseJetKnockback = 3;
+  public static int fireHoseSprayRange = 5;
+  public static int fireHoseGrowthChance = 1;
 
   public static void registerConfig() {
     registerConfigFile(CONFIG_FILE_NAME, CONFIG_FILE_HEADER);
@@ -96,6 +104,8 @@ public class FireExtinguisherConfig extends Config {
         parseConfigValue(properties, "fireSprinklerRadiusY", fireSprinklerRadiusY);
     fireSprinklerRadiusZ =
         parseConfigValue(properties, "fireSprinklerRadiusZ", fireSprinklerRadiusZ);
+    fireSprinklerWateringEnabled =
+        parseConfigValue(properties, "fireSprinklerWateringEnabled", fireSprinklerWateringEnabled);
 
     smokeDetectorRadiusX =
         parseConfigValue(properties, "smokeDetectorRadiusX", smokeDetectorRadiusX);
@@ -139,6 +149,17 @@ public class FireExtinguisherConfig extends Config {
 
     fireHydrantRefillEnabled =
         parseConfigValue(properties, "fireHydrantRefillEnabled", fireHydrantRefillEnabled);
+    fireHydrantWaterSourceEnabled =
+        parseConfigValue(
+            properties, "fireHydrantWaterSourceEnabled", fireHydrantWaterSourceEnabled);
+
+    fireHoseLength = parseConfigValue(properties, "fireHoseLength", fireHoseLength);
+    fireHoseJetRange = parseConfigValue(properties, "fireHoseJetRange", fireHoseJetRange);
+    fireHoseJetKnockback =
+        parseConfigValue(properties, "fireHoseJetKnockback", fireHoseJetKnockback);
+    fireHoseSprayRange = parseConfigValue(properties, "fireHoseSprayRange", fireHoseSprayRange);
+    fireHoseGrowthChance =
+        parseConfigValue(properties, "fireHoseGrowthChance", fireHoseGrowthChance);
 
     fireExtinguisherRadiusX = Math.max(0, fireExtinguisherRadiusX);
     fireExtinguisherRadiusY = Math.max(0, fireExtinguisherRadiusY);
@@ -159,6 +180,11 @@ public class FireExtinguisherConfig extends Config {
     fireAlarmControlPanelRadiusY = Math.max(0, fireAlarmControlPanelRadiusY);
     fireAlarmControlPanelRadiusZ = Math.max(0, fireAlarmControlPanelRadiusZ);
     firePoleSlideSpeed = Math.min(40, Math.max(1, firePoleSlideSpeed));
+    fireHoseLength = Math.min(16, Math.max(5, fireHoseLength));
+    fireHoseJetRange = Math.min(32, Math.max(1, fireHoseJetRange));
+    fireHoseJetKnockback = Math.min(20, Math.max(0, fireHoseJetKnockback));
+    fireHoseSprayRange = Math.min(32, Math.max(1, fireHoseSprayRange));
+    fireHoseGrowthChance = Math.min(100, Math.max(0, fireHoseGrowthChance));
 
     updateConfigFileIfChanged(configFile, CONFIG_FILE_HEADER, properties, unmodifiedProperties);
   }

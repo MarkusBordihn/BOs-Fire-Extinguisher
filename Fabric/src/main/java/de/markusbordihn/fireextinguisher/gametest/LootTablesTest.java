@@ -222,4 +222,11 @@ public class LootTablesTest {
         helper, FireStationBlocks.FIRE_HYDRANT, ModBlockItems.FIRE_HYDRANT);
     helper.succeed();
   }
+
+  @GameTest(template = "fire_extinguisher:gametest.1x1x1")
+  public void testFireCabinetDrop(GameTestHelper helper) {
+    LootTableTestHelper.testBlockDropItem(
+        helper, FireStationBlocks.FIRE_CABINET, ModBlockItems.FIRE_CABINET);
+    helper.succeed();
+  }
 }

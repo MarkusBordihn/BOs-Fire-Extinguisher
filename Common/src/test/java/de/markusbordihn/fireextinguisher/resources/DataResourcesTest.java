@@ -20,7 +20,9 @@
 package de.markusbordihn.fireextinguisher.resources;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.nio.file.Files;
@@ -104,13 +106,31 @@ class DataResourcesTest {
       }
 
       for (JsonElement value : ModResources.readJson(tag).getAsJsonArray("values")) {
-        String blockId = value.getAsString();
+        String blockId =
+            value.isJsonObject()
+                ? value.getAsJsonObject().get("id").getAsString()
+                : value.getAsString();
         if (ModResources.isModId(blockId) && !blockNames.contains(ModResources.path(blockId))) {
           unknownBlocks.add(tag.getFileName() + " -> " + blockId);
         }
       }
     }
     assertEquals(Set.of(), unknownBlocks);
+  }
+
+  @Test
+  @DisplayName("Fires of the Burnt mod are optional entries of the extinguishable tag (#19)")
+  void burntFiresAreExtinguishable() {
+    JsonObject optionalBurntFires = new JsonObject();
+    optionalBurntFires.addProperty("id", "#burnt:fire");
+    optionalBurntFires.addProperty("required", false);
+
+    Path extinguishableTag =
+        ModResources.DATA.resolve("tags").resolve("blocks").resolve("extinguishable.json");
+    JsonArray extinguishables = ModResources.readJson(extinguishableTag).getAsJsonArray("values");
+    assertTrue(
+        extinguishables.contains(optionalBurntFires),
+        "Missing " + optionalBurntFires + " in " + extinguishables);
   }
 
   private boolean itemModelExists(String itemId) {

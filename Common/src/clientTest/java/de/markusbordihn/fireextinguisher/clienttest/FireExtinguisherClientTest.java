@@ -34,6 +34,7 @@ class FireExtinguisherClientTest extends ClientTestBase {
   private static final float LOOK_DOWN_AT_WALL = 20f;
   private static final float LOOK_AT_SKY = -90f;
   private static final Duration WELL_BEFORE_FIRE_BURNS_OUT = Duration.ofSeconds(2);
+  private static final int REFILL_COOLDOWN_TICKS = 20;
 
   @Test
   @DisplayName("Spraying at a wall puts out the fire next to it and costs one durability")
@@ -103,5 +104,6 @@ class FireExtinguisherClientTest extends ClientTestBase {
 
     client.awaitValue(
         "a refilled fire extinguisher", () -> damageOf(FIRE_EXTINGUISHER), damage -> damage == 0L);
+    client.await(Until.ticksElapsed(REFILL_COOLDOWN_TICKS));
   }
 }

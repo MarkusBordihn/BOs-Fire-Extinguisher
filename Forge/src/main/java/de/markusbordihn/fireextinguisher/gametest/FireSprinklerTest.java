@@ -32,6 +32,12 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public class FireSprinklerTest {
 
   @GameTest(template = "gametest.3x3x3")
+  public void testWatersFarmland(GameTestHelper helper) {
+    FireSprinklerTestHelper.testWatersFarmland(helper, ModBlocks.FIRE_SPRINKLER.get());
+    helper.succeed();
+  }
+
+  @GameTest(template = "gametest.3x3x3")
   public void testExtinguishesFireBelow(GameTestHelper helper) {
     FireSprinklerTestHelper.testExtinguishesFireBelow(helper, ModBlocks.FIRE_SPRINKLER.get());
   }

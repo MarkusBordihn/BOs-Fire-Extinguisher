@@ -19,20 +19,25 @@
 
 package de.markusbordihn.fireextinguisher.gametest;
 
+import de.markusbordihn.fireextinguisher.block.AbstractFireAlarmSignalBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class FireAlarmSignalTestHelper {
 
   public static final int TIMEOUT_TICKS = 100;
+  public static final int DUST_TIMEOUT_TICKS = 300;
   private static final BlockPos SIGNAL_POS = new BlockPos(1, 2, 1);
   private static final BlockPos REDSTONE_POS = new BlockPos(2, 2, 1);
   private static final BlockPos LAMP_POS = new BlockPos(0, 2, 1);
+  private static final BlockPos DUST_POS = new BlockPos(2, 2, 1);
+  private static final BlockPos DUST_SOURCE_POS = new BlockPos(2, 2, 2);
 
   private FireAlarmSignalTestHelper() {}
 
@@ -66,6 +71,27 @@ public class FireAlarmSignalTestHelper {
             () -> {
               assertPowered(helper, false);
               helper.assertBlockProperty(LAMP_POS, RedstoneLampBlock.LIT, false);
+            })
+        .thenSucceed();
+  }
+
+  public static void testReleasesDustWiring(GameTestHelper helper, Block signalBlock) {
+    placeWallMounted(helper, signalBlock);
+    helper.setBlock(DUST_POS.below(), Blocks.STONE);
+    helper.setBlock(DUST_POS, Blocks.REDSTONE_WIRE);
+    helper.setBlock(DUST_SOURCE_POS, Blocks.REDSTONE_BLOCK);
+    helper
+        .startSequence()
+        .thenExecuteAfter(5, () -> assertPowered(helper, true))
+        .thenExecuteAfter(
+            AbstractFireAlarmSignalBlock.ACTION_TICK_INTERVAL + 5,
+            () -> assertPowered(helper, true))
+        .thenExecute(() -> helper.destroyBlock(DUST_SOURCE_POS))
+        .thenExecuteAfter(
+            AbstractFireAlarmSignalBlock.ACTION_TICK_INTERVAL + 5,
+            () -> {
+              assertPowered(helper, false);
+              helper.assertBlockProperty(DUST_POS, RedStoneWireBlock.POWER, 0);
             })
         .thenSucceed();
   }

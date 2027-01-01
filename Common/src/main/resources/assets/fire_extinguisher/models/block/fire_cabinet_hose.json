@@ -1,0 +1,47 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench by Markus Bordihn",
+	"render_type": "cutout_mipped",
+	"textures": {
+		"particle": "fire_extinguisher:block/fire_cabinet_hose",
+		"texture": "fire_extinguisher:block/fire_cabinet_hose"
+	},
+	"elements": [
+		{
+			"name": "coil_top",
+			"from": [2, 12, 12],
+			"to": [14, 14, 15],
+			"faces": {
+				"north": {"uv": [0, 0, 12, 2], "texture": "#texture"},
+				"down": {"uv": [0, 15, 12, 12], "texture": "#texture"}
+			}
+		},
+		{
+			"name": "coil_bottom",
+			"from": [2, 2, 12],
+			"to": [14, 4, 15],
+			"faces": {
+				"north": {"uv": [0, 10, 12, 12], "texture": "#texture"},
+				"up": {"uv": [0, 12, 12, 15], "texture": "#texture"}
+			}
+		},
+		{
+			"name": "coil_east",
+			"from": [12, 4, 12],
+			"to": [14, 12, 15],
+			"faces": {
+				"north": {"uv": [0, 2, 2, 10], "texture": "#texture"},
+				"west": {"uv": [12, 0, 15, 8], "texture": "#texture"}
+			}
+		},
+		{
+			"name": "coil_west",
+			"from": [2, 4, 12],
+			"to": [4, 12, 15],
+			"faces": {
+				"north": {"uv": [10, 2, 12, 10], "texture": "#texture"},
+				"east": {"uv": [15, 0, 12, 8], "texture": "#texture"}
+			}
+		}
+	]
+}

@@ -62,6 +62,17 @@ public class FireAxeTestHelper {
     helper.assertTrue(itemStack.getDamageValue() == 0, "Using without fire used durability");
   }
 
+  public static void testStripsLogs(GameTestHelper helper, Item fireAxe) {
+    helper.setBlock(GROUND_POS, Blocks.OAK_LOG);
+    ItemStack itemStack = useOnGround(helper, fireAxe);
+    helper.assertBlockPresent(Blocks.STRIPPED_OAK_LOG, GROUND_POS);
+    helper.assertTrue(itemStack.getDamageValue() == 1, "Stripping a log used no durability");
+
+    helper.setBlock(GROUND_POS, Blocks.EXPOSED_COPPER);
+    useOnGround(helper, fireAxe);
+    helper.assertBlockPresent(Blocks.COPPER_BLOCK, GROUND_POS);
+  }
+
   private static ItemStack useOnGround(GameTestHelper helper, Item fireAxe) {
     Player player = helper.makeMockSurvivalPlayer();
     ItemStack itemStack = new ItemStack(fireAxe);

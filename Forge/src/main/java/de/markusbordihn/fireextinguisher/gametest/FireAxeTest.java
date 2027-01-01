@@ -48,4 +48,10 @@ public class FireAxeTest {
     FireAxeTestHelper.testWithoutFireKeepsDurability(helper, ModItems.FIRE_AXE.get());
     helper.succeed();
   }
+
+  @GameTest(template = "gametest.3x3x3")
+  public void testStripsLogs(GameTestHelper helper) {
+    FireAxeTestHelper.testStripsLogs(helper, ModItems.FIRE_AXE.get());
+    helper.succeed();
+  }
 }

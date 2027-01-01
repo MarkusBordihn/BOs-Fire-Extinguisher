@@ -99,7 +99,13 @@ public class FireAlarmControlPanelBlock extends AbstractFireAlarmSignalBlock {
   protected boolean hasActiveSignal(
       ServerLevel serverLevel, BlockPos blockPos, BlockState blockState) {
     return this.hasRedstoneSignal(serverLevel, blockPos, blockState)
-        || FireAlarmNetwork.hasActiveSourceWithin(serverLevel, blockPos)
+        || this.hasOwnAlarmCause(serverLevel, blockPos, blockState);
+  }
+
+  @Override
+  protected boolean hasOwnAlarmCause(
+      ServerLevel serverLevel, BlockPos blockPos, BlockState blockState) {
+    return FireAlarmNetwork.hasActiveSourceWithin(serverLevel, blockPos)
         || (FireExtinguisherConfig.fireAlarmControlPanelLatching && blockState.getValue(POWERED));
   }
 
