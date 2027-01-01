@@ -27,6 +27,12 @@ import net.minecraft.gametest.framework.GameTestHelper;
 public class FireSprinklerTest {
 
   @GameTest(template = "fire_extinguisher:gametest.3x3x3")
+  public void testWatersFarmland(GameTestHelper helper) {
+    FireSprinklerTestHelper.testWatersFarmland(helper, FireAlarmBlocks.FIRE_SPRINKLER);
+    helper.succeed();
+  }
+
+  @GameTest(template = "fire_extinguisher:gametest.3x3x3")
   public void testExtinguishesFireBelow(GameTestHelper helper) {
     FireSprinklerTestHelper.testExtinguishesFireBelow(helper, FireAlarmBlocks.FIRE_SPRINKLER);
   }

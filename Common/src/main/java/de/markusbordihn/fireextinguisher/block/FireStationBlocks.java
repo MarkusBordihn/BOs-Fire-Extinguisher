@@ -41,6 +41,14 @@ public class FireStationBlocks {
               .strength(3.0F, 6.0F)
               .sound(SoundType.METAL)
               .noOcclusion());
+  public static final Block FIRE_CABINET =
+      new FireCabinetBlock(
+          BlockBehaviour.Properties.of()
+              .mapColor(MapColor.COLOR_RED)
+              .requiresCorrectToolForDrops()
+              .strength(2.0F, 6.0F)
+              .sound(SoundType.METAL)
+              .noOcclusion());
 
   protected FireStationBlocks() {}
 }

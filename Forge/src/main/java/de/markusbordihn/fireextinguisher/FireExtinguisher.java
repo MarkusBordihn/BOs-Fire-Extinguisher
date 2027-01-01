@@ -22,6 +22,8 @@ package de.markusbordihn.fireextinguisher;
 import cpw.mods.modlauncher.Launcher;
 import cpw.mods.modlauncher.api.IEnvironment;
 import de.markusbordihn.fireextinguisher.block.ModBlocks;
+import de.markusbordihn.fireextinguisher.block.entity.BlockEntityTypes;
+import de.markusbordihn.fireextinguisher.block.entity.ModBlockEntityTypes;
 import de.markusbordihn.fireextinguisher.config.Config;
 import de.markusbordihn.fireextinguisher.debug.DebugManager;
 import de.markusbordihn.fireextinguisher.item.ModBlockItems;
@@ -64,6 +66,11 @@ public class FireExtinguisher {
 
     log.info("{} Blocks ...", Constants.LOG_REGISTER_PREFIX);
     ModBlocks.BLOCKS.register(modEventBus);
+
+    log.info("{} Block Entity Types ...", Constants.LOG_REGISTER_PREFIX);
+    ModBlockEntityTypes.BLOCK_ENTITY_TYPES.register(modEventBus);
+    BlockEntityTypes.register(
+        ModBlockEntityTypes.FIRE_CABINET, ModBlockEntityTypes.FIRE_EXTINGUISHER);
 
     log.info("{} Block Items ...", Constants.LOG_REGISTER_PREFIX);
     ModBlockItems.ITEMS.register(modEventBus);

@@ -82,4 +82,10 @@ public class ModItemsTest {
     ModItemsTestHelper.testModItem(helper, ModItems.FIRE_BOOTS_LIGHT.get());
     helper.succeed();
   }
+
+  @GameTest(template = "fire_extinguisher:gametest.1x1x1")
+  public void testFireHoseItem(GameTestHelper helper) {
+    ModItemsTestHelper.testModItem(helper, ModItems.FIRE_HOSE.get());
+    helper.succeed();
+  }
 }

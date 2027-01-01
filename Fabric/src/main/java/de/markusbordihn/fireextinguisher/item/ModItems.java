@@ -29,6 +29,7 @@ import org.apache.logging.log4j.Logger;
 public class ModItems {
 
   public static final Item FIRE_AXE = new FireAxeItem();
+  public static final Item FIRE_HOSE = new FireHoseItem();
   public static final Item FIRE_BOOTS = new FireBootsItem();
   public static final Item FIRE_CHESTPLATE = new FireChestplateItem();
   public static final Item FIRE_HELMET = new FireHelmetItem();
@@ -46,6 +47,8 @@ public class ModItems {
     log.info("{} Fire fighting weapons items ...", Constants.LOG_SUB_REGISTER_PREFIX);
 
     Registry.register(BuiltInRegistries.ITEM, Constants.MOD_ID_PREFIX + FireAxeItem.NAME, FIRE_AXE);
+    Registry.register(
+        BuiltInRegistries.ITEM, Constants.MOD_ID_PREFIX + FireHoseItem.NAME, FIRE_HOSE);
 
     log.info("{} Fire protection armor items ...", Constants.LOG_SUB_REGISTER_PREFIX);
     Registry.register(

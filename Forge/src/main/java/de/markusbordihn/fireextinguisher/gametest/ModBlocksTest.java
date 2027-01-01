@@ -184,4 +184,10 @@ public class ModBlocksTest {
     ModBlocksTestHelper.testModBlock(helper, ModBlocks.FIRE_HYDRANT.get());
     helper.succeed();
   }
+
+  @GameTest(template = "fire_extinguisher:gametest.1x1x1")
+  public void testFireCabinetBlock(GameTestHelper helper) {
+    ModBlocksTestHelper.testModBlock(helper, ModBlocks.FIRE_CABINET.get());
+    helper.succeed();
+  }
 }

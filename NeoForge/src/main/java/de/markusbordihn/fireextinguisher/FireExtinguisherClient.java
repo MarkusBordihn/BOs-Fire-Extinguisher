@@ -19,11 +19,14 @@
 
 package de.markusbordihn.fireextinguisher;
 
+import de.markusbordihn.fireextinguisher.client.renderer.ClientRenderer;
+import de.markusbordihn.fireextinguisher.client.renderer.RenderLevelEventHandler;
 import de.markusbordihn.fireextinguisher.tabs.ModTabs;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -35,5 +38,12 @@ public class FireExtinguisherClient {
   public FireExtinguisherClient(IEventBus modEventBus, ModContainer modContainer) {
     log.info("{} Creative Tabs ...", Constants.LOG_REGISTER_PREFIX);
     ModTabs.CREATIVE_TABS.register(modEventBus);
+
+    log.info("{} Renderer ...", Constants.LOG_REGISTER_PREFIX);
+    modEventBus.addListener(ClientRenderer::registerItemProperties);
+    modEventBus.addListener(ClientRenderer::registerRenderers);
+    modEventBus.addListener(ClientRenderer::registerClientExtensions);
+    NeoForge.EVENT_BUS.addListener(RenderLevelEventHandler::onRenderLevelStage);
+    NeoForge.EVENT_BUS.addListener(RenderLevelEventHandler::onRenderHand);
   }
 }

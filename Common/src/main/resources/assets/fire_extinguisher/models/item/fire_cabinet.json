@@ -1,0 +1,10 @@
+{
+  "parent": "fire_extinguisher:block/fire_cabinet",
+  "display": {
+    "gui": {
+      "rotation": [25, 215, 0],
+      "translation": [2.09, -1.26, 0],
+      "scale": [0.811, 0.811, 0.811]
+    }
+  }
+}

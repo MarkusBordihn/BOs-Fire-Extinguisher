@@ -79,6 +79,27 @@ public class FireAlarmControlPanelTest {
         helper, FireAlarmBlocks.FIRE_ALARM_CONTROL_PANEL, FireAlarmBlocks.FIRE_ALARM_BELL);
   }
 
+  @GameTest(
+      template = "fire_extinguisher:gametest.3x3x3",
+      batch = FireAlarmControlPanelTestHelper.BATCH,
+      timeoutTicks = FireAlarmControlPanelTestHelper.TIMEOUT_TICKS)
+  public void testPanelAndLightOnSameDustAreReleased(GameTestHelper helper) {
+    FireAlarmControlPanelTestHelper.testPanelAndLightOnSameDustAreReleased(
+        helper, FireAlarmBlocks.FIRE_ALARM_CONTROL_PANEL, FireAlarmBlocks.FIRE_ALARM_LIGHT);
+  }
+
+  @GameTest(
+      template = "fire_extinguisher:gametest.3x3x3",
+      batch = FireAlarmControlPanelTestHelper.BATCH,
+      timeoutTicks = FireAlarmControlPanelTestHelper.TIMEOUT_TICKS)
+  public void testSmokeDetectorRestoresAlarmAfterRestart(GameTestHelper helper) {
+    FireAlarmControlPanelTestHelper.testSmokeDetectorRestoresAlarmAfterRestart(
+        helper,
+        FireAlarmBlocks.FIRE_ALARM_CONTROL_PANEL,
+        FireAlarmBlocks.FIRE_ALARM_BELL,
+        FireAlarmBlocks.FIRE_ALARM_SMOKE_DETECTOR);
+  }
+
   @AfterBatch(batch = FireAlarmControlPanelTestHelper.BATCH)
   public void restoreConfiguredPanelSettings(ServerLevel serverLevel) {
     FireAlarmControlPanelTestHelper.restoreConfiguredPanelSettings();

@@ -19,22 +19,31 @@
 
 package de.markusbordihn.fireextinguisher.block;
 
+import de.markusbordihn.fireextinguisher.block.entity.FireExtinguisherBlockEntity;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class FireExtinguisherBlock extends Block {
+public class FireExtinguisherBlock extends Block implements EntityBlock {
 
   public static final String NAME = "fire_extinguisher";
 
@@ -74,5 +83,35 @@ public class FireExtinguisherBlock extends Block {
   public BlockState getStateForPlacement(BlockPlaceContext context) {
     return this.defaultBlockState()
         .setValue(FACING, context.getHorizontalDirection().getOpposite());
+  }
+
+  @Override
+  public BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
+    return new FireExtinguisherBlockEntity(blockPos, blockState);
+  }
+
+  @Override
+  public void setPlacedBy(
+      Level level,
+      BlockPos blockPos,
+      BlockState blockState,
+      LivingEntity livingEntity,
+      ItemStack itemStack) {
+    super.setPlacedBy(level, blockPos, blockState, livingEntity, itemStack);
+    if (level.getBlockEntity(blockPos) instanceof FireExtinguisherBlockEntity fireExtinguisher) {
+      fireExtinguisher.setPlacedItem(itemStack);
+    }
+  }
+
+  @Override
+  public List<ItemStack> getDrops(BlockState blockState, LootParams.Builder lootParams) {
+    List<ItemStack> drops = super.getDrops(blockState, lootParams);
+    if (lootParams.getOptionalParameter(LootContextParams.BLOCK_ENTITY)
+        instanceof FireExtinguisherBlockEntity fireExtinguisher) {
+      ItemStack placedItem = fireExtinguisher.getPlacedItem();
+      drops.replaceAll(
+          drop -> drop.is(placedItem.getItem()) ? placedItem.copyWithCount(drop.getCount()) : drop);
+    }
+    return drops;
   }
 }

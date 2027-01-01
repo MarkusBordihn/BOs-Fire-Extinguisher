@@ -1,0 +1,222 @@
+{
+  "credit": "Made with Blockbench by Markus Bordihn",
+  "gui_light": "front",
+  "textures": {
+    "particle": "fire_extinguisher:block/fire_cabinet_hose",
+    "coil": "fire_extinguisher:block/fire_cabinet_hose",
+    "nozzle": "fire_extinguisher:item/fire_hose_nozzle"
+  },
+  "elements": [
+    {
+      "name": "coil_top",
+      "from": [5.1, 12.5, 6.5],
+      "to": [10.9, 15, 9.5],
+      "faces": {
+        "north": {"uv": [3, 0, 8.8, 2], "texture": "#coil"},
+        "east": {"uv": [3, 12, 6.0, 14.5], "texture": "#coil"},
+        "south": {"uv": [3, 0, 8.8, 2], "texture": "#coil"},
+        "west": {"uv": [3, 12, 6.0, 14.5], "texture": "#coil"},
+        "up": {"uv": [3, 12, 8.8, 15], "texture": "#coil"},
+        "down": {"uv": [3, 12, 8.8, 15], "texture": "#coil"}
+      }
+    },
+    {
+      "name": "coil_top_left",
+      "from": [5.1, 12.5, 6.52],
+      "to": [10.9, 15, 9.48],
+      "rotation": {"angle": 45, "axis": "z", "origin": [8, 8, 8]},
+      "faces": {
+        "north": {"uv": [3, 0, 8.8, 2], "texture": "#coil"},
+        "east": {"uv": [3, 12, 5.96, 14.5], "texture": "#coil"},
+        "south": {"uv": [3, 0, 8.8, 2], "texture": "#coil"},
+        "west": {"uv": [3, 12, 5.96, 14.5], "texture": "#coil"},
+        "up": {"uv": [3, 12, 8.8, 14.96], "texture": "#coil"},
+        "down": {"uv": [3, 12, 8.8, 14.96], "texture": "#coil"}
+      }
+    },
+    {
+      "name": "coil_top_right",
+      "from": [5.1, 12.5, 6.52],
+      "to": [10.9, 15, 9.48],
+      "rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 8]},
+      "faces": {
+        "north": {"uv": [3, 0, 8.8, 2], "texture": "#coil"},
+        "east": {"uv": [3, 12, 5.96, 14.5], "texture": "#coil"},
+        "south": {"uv": [3, 0, 8.8, 2], "texture": "#coil"},
+        "west": {"uv": [3, 12, 5.96, 14.5], "texture": "#coil"},
+        "up": {"uv": [3, 12, 8.8, 14.96], "texture": "#coil"},
+        "down": {"uv": [3, 12, 8.8, 14.96], "texture": "#coil"}
+      }
+    },
+    {
+      "name": "coil_bottom",
+      "from": [5.1, 1, 6.5],
+      "to": [10.9, 3.5, 9.5],
+      "faces": {
+        "north": {"uv": [3, 0, 8.8, 2], "texture": "#coil"},
+        "east": {"uv": [3, 12, 6.0, 14.5], "texture": "#coil"},
+        "south": {"uv": [3, 0, 8.8, 2], "texture": "#coil"},
+        "west": {"uv": [3, 12, 6.0, 14.5], "texture": "#coil"},
+        "up": {"uv": [3, 12, 8.8, 15], "texture": "#coil"},
+        "down": {"uv": [3, 12, 8.8, 15], "texture": "#coil"}
+      }
+    },
+    {
+      "name": "coil_bottom_left",
+      "from": [5.1, 1, 6.52],
+      "to": [10.9, 3.5, 9.48],
+      "rotation": {"angle": 45, "axis": "z", "origin": [8, 8, 8]},
+      "faces": {
+        "north": {"uv": [3, 0, 8.8, 2], "texture": "#coil"},
+        "east": {"uv": [3, 12, 5.96, 14.5], "texture": "#coil"},
+        "south": {"uv": [3, 0, 8.8, 2], "texture": "#coil"},
+        "west": {"uv": [3, 12, 5.96, 14.5], "texture": "#coil"},
+        "up": {"uv": [3, 12, 8.8, 14.96], "texture": "#coil"},
+        "down": {"uv": [3, 12, 8.8, 14.96], "texture": "#coil"}
+      }
+    },
+    {
+      "name": "coil_bottom_right",
+      "from": [5.1, 1, 6.52],
+      "to": [10.9, 3.5, 9.48],
+      "rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 8]},
+      "faces": {
+        "north": {"uv": [3, 0, 8.8, 2], "texture": "#coil"},
+        "east": {"uv": [3, 12, 5.96, 14.5], "texture": "#coil"},
+        "south": {"uv": [3, 0, 8.8, 2], "texture": "#coil"},
+        "west": {"uv": [3, 12, 5.96, 14.5], "texture": "#coil"},
+        "up": {"uv": [3, 12, 8.8, 14.96], "texture": "#coil"},
+        "down": {"uv": [3, 12, 8.8, 14.96], "texture": "#coil"}
+      }
+    },
+    {
+      "name": "coil_east",
+      "from": [12.5, 5.1, 6.5],
+      "to": [15, 10.9, 9.5],
+      "faces": {
+        "north": {"uv": [0, 2, 2, 7.8], "texture": "#coil"},
+        "east": {"uv": [12, 0, 15, 5.8], "texture": "#coil"},
+        "south": {"uv": [0, 2, 2, 7.8], "texture": "#coil"},
+        "west": {"uv": [12, 0, 15, 5.8], "texture": "#coil"},
+        "up": {"uv": [3, 12, 5.5, 15], "texture": "#coil"},
+        "down": {"uv": [3, 12, 5.5, 15], "texture": "#coil"}
+      }
+    },
+    {
+      "name": "coil_west",
+      "from": [1, 5.1, 6.5],
+      "to": [3.5, 10.9, 9.5],
+      "faces": {
+        "north": {"uv": [0, 2, 2, 7.8], "texture": "#coil"},
+        "east": {"uv": [12, 0, 15, 5.8], "texture": "#coil"},
+        "south": {"uv": [0, 2, 2, 7.8], "texture": "#coil"},
+        "west": {"uv": [12, 0, 15, 5.8], "texture": "#coil"},
+        "up": {"uv": [3, 12, 5.5, 15], "texture": "#coil"},
+        "down": {"uv": [3, 12, 5.5, 15], "texture": "#coil"}
+      }
+    },
+    {
+      "name": "nozzle_head",
+      "from": [3.6, 7.6, 4.5],
+      "to": [7.1, 11.4, 8.5],
+      "faces": {
+        "north": {"uv": [8.0, 0.0, 6.0, 4.0], "texture": "#nozzle"},
+        "east": {"uv": [8.0, 4.0, 12.0, 8.0], "texture": "#nozzle"},
+        "south": {"uv": [6.0, 0.0, 8.0, 4.0], "texture": "#nozzle"},
+        "west": {"uv": [0.0, 9.0, 6.0, 15.0], "texture": "#nozzle"},
+        "up": {"uv": [6.0, 0.0, 8.0, 4.0], "texture": "#nozzle"},
+        "down": {"uv": [6.0, 0.0, 8.0, 4.0], "texture": "#nozzle"}
+      }
+    },
+    {
+      "name": "nozzle_barrel",
+      "from": [7.1, 8.2, 5],
+      "to": [12, 10.8, 8],
+      "faces": {
+        "north": {"uv": [6.0, 0.0, 0.0, 3.0], "texture": "#nozzle"},
+        "east": {"uv": [8.0, 4.0, 12.0, 8.0], "texture": "#nozzle"},
+        "south": {"uv": [0.0, 0.0, 6.0, 3.0], "texture": "#nozzle"},
+        "up": {"uv": [0.0, 0.0, 6.0, 3.0], "texture": "#nozzle"},
+        "down": {"uv": [0.0, 0.0, 6.0, 3.0], "texture": "#nozzle"}
+      }
+    },
+    {
+      "name": "nozzle_grip",
+      "from": [9.8, 4.6, 5.4],
+      "to": [11.8, 8.2, 7.6],
+      "faces": {
+        "north": {"uv": [9.0, 9.0, 6.0, 14.0], "texture": "#nozzle"},
+        "east": {"uv": [9.0, 9.0, 11.0, 14.0], "texture": "#nozzle"},
+        "south": {"uv": [6.0, 9.0, 9.0, 14.0], "texture": "#nozzle"},
+        "west": {"uv": [9.0, 9.0, 11.0, 14.0], "texture": "#nozzle"},
+        "down": {"uv": [11.0, 8.5, 13.5, 12.0], "texture": "#nozzle"}
+      }
+    },
+    {
+      "name": "hose_end",
+      "from": [1.8, 0.8, 5.2],
+      "to": [8, 2.8, 7.2],
+      "faces": {
+        "north": {"uv": [3, 12, 9, 14.0], "texture": "#coil"},
+        "east": {"uv": [3, 12, 5.0, 14.0], "texture": "#coil"},
+        "south": {"uv": [3, 12, 9, 14.0], "texture": "#coil"},
+        "west": {"uv": [3, 12, 5.0, 14.0], "texture": "#coil"},
+        "up": {"uv": [3, 12, 9, 14.0], "texture": "#coil"},
+        "down": {"uv": [3, 12, 9, 14.0], "texture": "#coil"}
+      }
+    },
+    {
+      "name": "hose_coupling",
+      "from": [-1, 0.3, 4.7],
+      "to": [1.8, 3.3, 7.7],
+      "faces": {
+        "north": {"uv": [15.5, 0.0, 14.0, 4.0], "texture": "#nozzle"},
+        "east": {"uv": [8.0, 4.0, 12.0, 8.0], "texture": "#nozzle"},
+        "south": {"uv": [14.0, 0.0, 15.5, 4.0], "texture": "#nozzle"},
+        "west": {"uv": [8.0, 4.0, 12.0, 8.0], "texture": "#nozzle"},
+        "up": {"uv": [14.0, 0.0, 15.5, 4.0], "texture": "#nozzle"},
+        "down": {"uv": [14.0, 0.0, 15.5, 4.0], "texture": "#nozzle"}
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [0, 160, 0],
+      "translation": [0, 2, 1],
+      "scale": [0.55, 0.55, 0.55]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [0, 160, 0],
+      "translation": [0, 2, 1],
+      "scale": [0.55, 0.55, 0.55]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 200, 0],
+      "translation": [0, 3, 0],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 200, 0],
+      "translation": [0, 3, 0],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "ground": {
+      "translation": [0, 2, 0],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "gui": {
+      "rotation": [15, 205, 0],
+      "translation": [-1.21, 0.08, 0],
+      "scale": [0.938, 0.938, 0.938]
+    },
+    "fixed": {
+      "scale": [0.95, 0.95, 0.95]
+    }
+  },
+  "overrides": [
+    {"predicate": {"fire_extinguisher:nozzle": 0.5, "fire_extinguisher:aimed": 0}, "model": "fire_extinguisher:nozzle/fire_hose_nozzle_jet"},
+    {"predicate": {"fire_extinguisher:nozzle": 0.5, "fire_extinguisher:aimed": 1}, "model": "fire_extinguisher:nozzle/fire_hose_nozzle_jet_aimed"},
+    {"predicate": {"fire_extinguisher:nozzle": 1, "fire_extinguisher:aimed": 0}, "model": "fire_extinguisher:nozzle/fire_hose_nozzle_spray"},
+    {"predicate": {"fire_extinguisher:nozzle": 1, "fire_extinguisher:aimed": 1}, "model": "fire_extinguisher:nozzle/fire_hose_nozzle_spray_aimed"}
+  ]
+}

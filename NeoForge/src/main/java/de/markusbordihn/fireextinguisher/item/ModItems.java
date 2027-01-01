@@ -30,6 +30,8 @@ public class ModItems {
   // Fire fight weapons
   public static final DeferredItem<Item> FIRE_AXE =
       ITEMS.register(FireAxeItem.NAME, () -> new FireAxeItem());
+  public static final DeferredItem<Item> FIRE_HOSE =
+      ITEMS.register(FireHoseItem.NAME, () -> new FireHoseItem());
   // Fire fight armor
   public static final DeferredItem<Item> FIRE_HELMET =
       ITEMS.register(FireHelmetItem.NAME, () -> new FireHelmetItem());

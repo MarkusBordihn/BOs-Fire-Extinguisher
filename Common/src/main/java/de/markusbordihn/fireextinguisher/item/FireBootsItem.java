@@ -64,6 +64,7 @@ public class FireBootsItem extends FireProtectionArmorItem {
                   Math.round((FireExtinguisherConfig.fireProtectionRenew / 20.0) * 10) / 10.0,
                   Math.round((FireExtinguisherConfig.fireProtectionDuration / 20.0) * 10) / 10.0)
               .withStyle(ChatFormatting.GREEN));
+      addHelmetRequiredTooltip(tooltipList);
     }
     if (FireExtinguisherConfig.fireBootsSlowDownEnabled) {
       ToolTips.addTooltip(

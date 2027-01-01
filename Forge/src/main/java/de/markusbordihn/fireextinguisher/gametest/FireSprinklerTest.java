@@ -30,6 +30,12 @@ import net.minecraftforge.gametest.GameTestHolder;
 public class FireSprinklerTest {
 
   @GameTest(template = "fire_extinguisher:gametest.3x3x3")
+  public void testWatersFarmland(GameTestHelper helper) {
+    FireSprinklerTestHelper.testWatersFarmland(helper, ModBlocks.FIRE_SPRINKLER.get());
+    helper.succeed();
+  }
+
+  @GameTest(template = "fire_extinguisher:gametest.3x3x3")
   public void testExtinguishesFireBelow(GameTestHelper helper) {
     FireSprinklerTestHelper.testExtinguishesFireBelow(helper, ModBlocks.FIRE_SPRINKLER.get());
   }

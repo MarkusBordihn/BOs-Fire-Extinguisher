@@ -61,7 +61,7 @@ public class FireAxeItem extends AxeItem {
     super(tier, properties);
   }
 
-  public static void stopFire(
+  public static boolean stopFire(
       Level level,
       Player player,
       InteractionHand hand,
@@ -74,13 +74,16 @@ public class FireAxeItem extends AxeItem {
             FireExtinguisherConfig.fireAxtRadius,
             FireExtinguisherConfig.fireAxtRadius,
             FireExtinguisherConfig.fireAxtRadius);
-    if (extinguished > 0) {
-      if (!level.isClientSide) {
-        level.playSound(
-            null, targetBlockPos, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 1.0F, 1.0F);
-      }
-      hurtAndBreak(level, itemStack, player, hand);
+    if (extinguished == 0) {
+      return false;
     }
+
+    if (!level.isClientSide) {
+      level.playSound(
+          null, targetBlockPos, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 1.0F, 1.0F);
+    }
+    hurtAndBreak(level, itemStack, player, hand);
+    return true;
   }
 
   public static void hurtAndBreak(
@@ -103,9 +106,10 @@ public class FireAxeItem extends AxeItem {
     ItemStack itemStack = context.getItemInHand();
     InteractionHand interactionHand = context.getHand();
 
-    stopFire(level, player, interactionHand, blockPos, itemStack);
-
-    return InteractionResult.sidedSuccess(context.getLevel().isClientSide());
+    if (stopFire(level, player, interactionHand, blockPos, itemStack)) {
+      return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+    return super.useOn(context);
   }
 
   @Override

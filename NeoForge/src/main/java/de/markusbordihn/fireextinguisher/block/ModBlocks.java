@@ -95,6 +95,8 @@ public class ModBlocks {
       BLOCKS.register(FirePoleBlock.NAME, () -> FireStationBlocks.FIRE_POLE);
   public static final DeferredBlock<Block> FIRE_HYDRANT =
       BLOCKS.register(FireHydrantBlock.NAME, () -> FireStationBlocks.FIRE_HYDRANT);
+  public static final DeferredBlock<Block> FIRE_CABINET =
+      BLOCKS.register(FireCabinetBlock.NAME, () -> FireStationBlocks.FIRE_CABINET);
 
   protected ModBlocks() {}
 }

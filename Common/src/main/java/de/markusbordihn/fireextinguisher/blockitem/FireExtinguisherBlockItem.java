@@ -133,6 +133,13 @@ public class FireExtinguisherBlockItem extends BlockItem {
     }
   }
 
+  private static void chillWithoutDamage(Player player) {
+    if (player.canFreeze()) {
+      player.setTicksFrozen(
+          Math.max(player.getTicksFrozen(), player.getTicksRequiredToFreeze() - 1));
+    }
+  }
+
   public static void stopFireSound(Level level, Player player) {
     if (level.isClientSide) {
       player.playSound(SoundEvents.FIRE_EXTINGUISH, 1.0F, 1.0F);
@@ -198,19 +205,28 @@ public class FireExtinguisherBlockItem extends BlockItem {
   @Override
   public InteractionResult interactLivingEntity(
       ItemStack itemStack, Player player, LivingEntity livingEntity, InteractionHand hand) {
+    if (player.getCooldowns().isOnCooldown(this)) {
+      return InteractionResult.PASS;
+    }
+
     Level level = player.level();
     stopFireAnimation(player, level, livingEntity.getOnPos().above());
-    livingEntity.setTicksFrozen(ATTACK_EFFECT_DURATION * 5);
-    if (livingEntity.isOnFire()) {
+    boolean wasOnFire = livingEntity.isOnFire();
+    if (wasOnFire) {
       livingEntity.setRemainingFireTicks(2);
     }
 
     if (!level.isClientSide) {
-      livingEntity.addEffect(
-          new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ATTACK_EFFECT_DURATION, 10));
-      livingEntity.addEffect(
-          new MobEffectInstance(MobEffects.SLOW_FALLING, ATTACK_EFFECT_DURATION, 10));
-      if (!(livingEntity instanceof Player)) {
+      if (livingEntity instanceof Player otherPlayer) {
+        if (!wasOnFire && player.canHarmPlayer(otherPlayer)) {
+          chillWithoutDamage(otherPlayer);
+        }
+      } else {
+        livingEntity.setTicksFrozen(ATTACK_EFFECT_DURATION * 5);
+        livingEntity.addEffect(
+            new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ATTACK_EFFECT_DURATION, 10));
+        livingEntity.addEffect(
+            new MobEffectInstance(MobEffects.SLOW_FALLING, ATTACK_EFFECT_DURATION, 10));
         float attackDamage = 0.5F;
         if (livingEntity instanceof Blaze) {
           attackDamage = 3.0F;

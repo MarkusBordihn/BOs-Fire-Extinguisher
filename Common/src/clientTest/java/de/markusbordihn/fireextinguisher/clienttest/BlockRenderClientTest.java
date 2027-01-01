@@ -27,7 +27,7 @@ import org.junit.jupiter.api.Test;
 
 class BlockRenderClientTest extends ClientTestBase {
 
-  private static final int BLOCKS_PER_ROW = 13;
+  private static final int BLOCKS_PER_ROW = 14;
   private static final int WALL_Z = 5;
   private static final int BLOCK_Z = WALL_Z - 1;
   private static final int RENDER_TICKS = 40;
@@ -54,6 +54,7 @@ class BlockRenderClientTest extends ClientTestBase {
           "fire_alarm_switch",
           "fire_alarm_switch_eu",
           "fire_alarm_switch_jp",
+          "fire_cabinet",
           "fire_extinguisher",
           "fire_extinguisher_copper",
           "fire_hydrant",

@@ -24,11 +24,21 @@ import de.markusbordihn.fireextinguisher.block.FireAlarmBlocks;
 import de.markusbordihn.fireextinguisher.block.FireExtinguisherBlocks;
 import de.markusbordihn.fireextinguisher.block.FireExtinguisherSignBlocks;
 import de.markusbordihn.fireextinguisher.block.FireStationBlocks;
+import de.markusbordihn.fireextinguisher.block.entity.BlockEntityTypes;
+import de.markusbordihn.fireextinguisher.client.renderer.FireCabinetRenderer;
+import de.markusbordihn.fireextinguisher.client.renderer.FireHoseItemProperties;
+import de.markusbordihn.fireextinguisher.client.renderer.FireHoseLineRenderer;
+import de.markusbordihn.fireextinguisher.client.renderer.FireHosePose;
+import de.markusbordihn.fireextinguisher.hose.FireHoseSpray;
+import de.markusbordihn.fireextinguisher.item.ModItems;
 import de.markusbordihn.fireextinguisher.tabs.ModTabs;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.item.ItemProperties;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -98,5 +108,22 @@ public class FireExtinguisherClient implements ClientModInitializer {
     BlockRenderLayerMap.INSTANCE.putBlock(FireStationBlocks.FIRE_POLE, RenderType.cutoutMipped());
     BlockRenderLayerMap.INSTANCE.putBlock(
         FireStationBlocks.FIRE_HYDRANT, RenderType.cutoutMipped());
+    BlockRenderLayerMap.INSTANCE.putBlock(
+        FireStationBlocks.FIRE_CABINET, RenderType.cutoutMipped());
+
+    log.info("{} Renderer ...", Constants.LOG_REGISTER_PREFIX);
+    BlockEntityRenderers.register(BlockEntityTypes.fireCabinet(), FireCabinetRenderer::new);
+    ItemProperties.register(
+        ModItems.FIRE_HOSE, FireHoseItemProperties.NOZZLE, FireHoseItemProperties::getNozzle);
+    ItemProperties.register(
+        ModItems.FIRE_HOSE, FireHoseItemProperties.AIMED, FireHoseItemProperties::getAimed);
+    FireHoseSpray.setNozzleView(
+        FireHosePose::isSeenInFirstPerson, FireHosePose::getThirdPersonNozzleTip);
+    WorldRenderEvents.AFTER_ENTITIES.register(
+        context ->
+            FireHoseLineRenderer.render(
+                context.matrixStack(),
+                context.camera().getPosition(),
+                context.tickCounter().getGameTimeDeltaPartialTick(true)));
   }
 }
