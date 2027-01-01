@@ -28,6 +28,7 @@ import de.markusbordihn.fireextinguisher.blockitem.FireAlarmLightBlockItem;
 import de.markusbordihn.fireextinguisher.blockitem.FireAlarmSirenBlockItem;
 import de.markusbordihn.fireextinguisher.blockitem.FireAlarmSmokeDetectorBlockItem;
 import de.markusbordihn.fireextinguisher.blockitem.FireAlarmSwitchBlockItem;
+import de.markusbordihn.fireextinguisher.blockitem.FireCabinetBlockItem;
 import de.markusbordihn.fireextinguisher.blockitem.FireExtinguisherBlockItem;
 import de.markusbordihn.fireextinguisher.blockitem.FireExtinguisherSignBlockItem;
 import de.markusbordihn.fireextinguisher.blockitem.FireHydrantBlockItem;
@@ -181,6 +182,9 @@ public class ModBlockItems {
   public static final RegistryObject<Item> FIRE_HYDRANT =
       ITEMS.register(
           FireHydrantBlockItem.ID, () -> new FireHydrantBlockItem(ModBlocks.FIRE_HYDRANT.get()));
+  public static final RegistryObject<Item> FIRE_CABINET =
+      ITEMS.register(
+          FireCabinetBlockItem.ID, () -> new FireCabinetBlockItem(ModBlocks.FIRE_CABINET.get()));
 
   protected ModBlockItems() {}
 }

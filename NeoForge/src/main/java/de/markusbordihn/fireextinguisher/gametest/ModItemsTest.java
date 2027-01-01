@@ -69,4 +69,9 @@ public class ModItemsTest {
     ModItemsTestHelper.testModItem(helper, ModItems.FIRE_BOOTS_LIGHT.get());
     helper.succeed();
   }
+
+  public void testFireHoseItem(GameTestHelper helper) {
+    ModItemsTestHelper.testModItem(helper, ModItems.FIRE_HOSE.get());
+    helper.succeed();
+  }
 }

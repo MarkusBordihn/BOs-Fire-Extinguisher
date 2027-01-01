@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "FIRE_EXTINGUISHER_HOLD_NOZZLE",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "de/markusbordihn/fireextinguisher/client/renderer/FireHoseItemExtensions",
+        "field": "HOLD_NOZZLE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "fire_station",
+  "pattern": [" WW", "W W", "IWG"],
+  "key": {
+    "W": "minecraft:white_wool",
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "fire_extinguisher:fire_hose"
+  }
+}

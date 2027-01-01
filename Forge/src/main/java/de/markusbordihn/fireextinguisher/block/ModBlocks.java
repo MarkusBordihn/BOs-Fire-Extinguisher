@@ -95,6 +95,8 @@ public class ModBlocks {
       BLOCKS.register(FirePoleBlock.ID, () -> FireStationBlocks.FIRE_POLE);
   public static final RegistryObject<Block> FIRE_HYDRANT =
       BLOCKS.register(FireHydrantBlock.ID, () -> FireStationBlocks.FIRE_HYDRANT);
+  public static final RegistryObject<Block> FIRE_CABINET =
+      BLOCKS.register(FireCabinetBlock.ID, () -> FireStationBlocks.FIRE_CABINET);
 
   protected ModBlocks() {}
 }

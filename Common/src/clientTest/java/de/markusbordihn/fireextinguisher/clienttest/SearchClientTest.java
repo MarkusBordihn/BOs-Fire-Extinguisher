@@ -23,6 +23,7 @@ import de.markusbordihn.clientruntimeinterfacetoolkit.testrunner.By;
 import de.markusbordihn.clientruntimeinterfacetoolkit.testrunner.Until;
 import de.markusbordihn.clientruntimeinterfacetoolkit.testrunner.data.Parameters;
 import de.markusbordihn.clientruntimeinterfacetoolkit.testrunner.data.api.GuiSlot;
+import de.markusbordihn.clientruntimeinterfacetoolkit.testrunner.data.api.Window;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -44,13 +45,13 @@ class SearchClientTest extends ClientTestBase {
           "minecraft:iron_ingot",
           "minecraft:iron_ingot");
 
-  // Layout of RecipeBookComponent.initVisuals at the 640x360 GUI size of a 1280x720 window.
-  private static final int RECIPE_SEARCH_X = 225;
-  private static final int RECIPE_SEARCH_Y = 117;
-  private static final int RECIPE_CRAFTABLE_FILTER_X = 283;
-  private static final int RECIPE_CRAFTABLE_FILTER_Y = 117;
-  private static final int FIRST_RECIPE_X = 183;
-  private static final int FIRST_RECIPE_Y = 140;
+  // RecipeBookComponent.initVisuals lays the book out around the screen center.
+  private static final int RECIPE_SEARCH_FROM_CENTER_X = -95;
+  private static final int RECIPE_SEARCH_FROM_CENTER_Y = -63;
+  private static final int RECIPE_CRAFTABLE_FILTER_FROM_CENTER_X = -37;
+  private static final int RECIPE_CRAFTABLE_FILTER_FROM_CENTER_Y = -63;
+  private static final int FIRST_RECIPE_FROM_CENTER_X = -137;
+  private static final int FIRST_RECIPE_FROM_CENTER_Y = -40;
 
   private static final Set<String> ALL_MOD_ITEMS =
       Set.of(
@@ -75,6 +76,7 @@ class SearchClientTest extends ClientTestBase {
           "fire_axe",
           "fire_boots",
           "fire_boots_light",
+          "fire_cabinet",
           "fire_chestplate",
           "fire_chestplate_light",
           "fire_extinguisher",
@@ -84,6 +86,7 @@ class SearchClientTest extends ClientTestBase {
           "fire_extinguisher_sign_right",
           "fire_helmet",
           "fire_helmet_light",
+          "fire_hose",
           "fire_hydrant",
           "fire_leggings",
           "fire_leggings_light",
@@ -101,7 +104,10 @@ class SearchClientTest extends ClientTestBase {
         .collect(Collectors.toSet());
   }
 
-  private static void clickAt(int x, int y) {
+  private static void clickFromCenter(int offsetX, int offsetY) {
+    Window window = client.state().screenGet().window();
+    long x = window.guiWidth() / 2 + offsetX;
+    long y = window.guiHeight() / 2 + offsetY;
     client
         .input()
         .mouseButton(
@@ -149,13 +155,13 @@ class SearchClientTest extends ClientTestBase {
     client.openBlockScreen(0, GROUND_Y, 2);
     client.click(By.role("button"));
     client.await(Until.ticksElapsed(2));
-    clickAt(RECIPE_CRAFTABLE_FILTER_X, RECIPE_CRAFTABLE_FILTER_Y);
-    clickAt(RECIPE_SEARCH_X, RECIPE_SEARCH_Y);
+    clickFromCenter(RECIPE_CRAFTABLE_FILTER_FROM_CENTER_X, RECIPE_CRAFTABLE_FILTER_FROM_CENTER_Y);
+    clickFromCenter(RECIPE_SEARCH_FROM_CENTER_X, RECIPE_SEARCH_FROM_CENTER_Y);
     client.input().text(Parameters.of("text", "extinguisher"));
     client.await(Until.ticksElapsed(5));
     client.saveScreenshot("recipe_book_search");
 
-    clickAt(FIRST_RECIPE_X, FIRST_RECIPE_Y);
+    clickFromCenter(FIRST_RECIPE_FROM_CENTER_X, FIRST_RECIPE_FROM_CENTER_Y);
 
     client.awaitValue(
         "the fire extinguisher in the crafting result slot",

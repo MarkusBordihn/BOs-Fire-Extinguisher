@@ -1,0 +1,42 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "fire_extinguisher:nozzle",
+    "cases": [
+      {
+        "when": "jet",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:using_item",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "fire_extinguisher:nozzle/fire_hose_nozzle_jet_aimed"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "fire_extinguisher:nozzle/fire_hose_nozzle_jet"
+          }
+        }
+      },
+      {
+        "when": "spray",
+        "model": {
+          "type": "minecraft:condition",
+          "property": "minecraft:using_item",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "fire_extinguisher:nozzle/fire_hose_nozzle_spray_aimed"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "fire_extinguisher:nozzle/fire_hose_nozzle_spray"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "fire_extinguisher:item/fire_hose"
+    }
+  }
+}

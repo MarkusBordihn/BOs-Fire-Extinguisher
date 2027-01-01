@@ -19,9 +19,19 @@
 
 package de.markusbordihn.fireextinguisher;
 
+import de.markusbordihn.fireextinguisher.block.entity.BlockEntityTypes;
+import de.markusbordihn.fireextinguisher.client.renderer.FireCabinetRenderer;
+import de.markusbordihn.fireextinguisher.client.renderer.FireHoseLineRenderer;
+import de.markusbordihn.fireextinguisher.client.renderer.FireHoseNozzleProperty;
+import de.markusbordihn.fireextinguisher.client.renderer.FireHosePose;
+import de.markusbordihn.fireextinguisher.hose.FireHoseSpray;
 import de.markusbordihn.fireextinguisher.tabs.ModTabs;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -36,5 +46,20 @@ public class FireExtinguisherClient implements ClientModInitializer {
 
     log.info("{} Tabs ...", Constants.LOG_REGISTER_PREFIX);
     ModTabs.registerModTabs();
+
+    log.info("{} Renderer ...", Constants.LOG_REGISTER_PREFIX);
+    BlockEntityRenderers.register(BlockEntityTypes.fireCabinet(), FireCabinetRenderer::new);
+    SelectItemModelProperties.ID_MAPPER.put(
+        FireHoseNozzleProperty.ID, FireHoseNozzleProperty.TYPE);
+    FireHoseSpray.setNozzleView(
+        FireHosePose::isSeenInFirstPerson, FireHosePose::getThirdPersonNozzleTip);
+    LevelRenderEvents.END_EXTRACTION.register(FireExtinguisherClient::submitHoseLines);
+  }
+
+  private static void submitHoseLines(LevelExtractionContext context) {
+    FireHoseLineRenderer.submit(
+        context.gameRenderer().getSubmitNodeStorage(),
+        context.camera(),
+        context.deltaTracker().getGameTimeDeltaPartialTick(true));
   }
 }

@@ -25,6 +25,11 @@ import net.minecraft.gametest.framework.GameTestHelper;
 @SuppressWarnings("unused")
 public class FireSprinklerTest {
 
+  public void testWatersFarmland(GameTestHelper helper) {
+    FireSprinklerTestHelper.testWatersFarmland(helper, ModBlocks.FIRE_SPRINKLER.get());
+    helper.succeed();
+  }
+
   public void testExtinguishesFireBelow(GameTestHelper helper) {
     FireSprinklerTestHelper.testExtinguishesFireBelow(helper, ModBlocks.FIRE_SPRINKLER.get());
   }

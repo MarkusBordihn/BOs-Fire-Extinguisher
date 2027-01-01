@@ -9,6 +9,7 @@ version = "${file.jarVersion}"
 displayName = "Fire Extinguisher"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/fire-extinguisher"
 logoFile = "logo.png"
+enumExtensions = "META-INF/enumextensions.json"
 credits = ""
 authors = "Markus Bordihn"
 description = '''Enhance your fire safety with a straightforward and effective fire extinguisher modification that incorporates essential items for combating fires.'''

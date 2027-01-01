@@ -154,4 +154,9 @@ public class ModBlockItemsTest {
     ModItemsTestHelper.testModItem(helper, ModBlockItems.FIRE_HYDRANT.get());
     helper.succeed();
   }
+
+  public void testFireCabinetItem(GameTestHelper helper) {
+    ModItemsTestHelper.testModItem(helper, ModBlockItems.FIRE_CABINET.get());
+    helper.succeed();
+  }
 }

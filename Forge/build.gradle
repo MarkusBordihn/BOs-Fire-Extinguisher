@@ -28,6 +28,8 @@ def configureAsClient = { run ->
 minecraft {
   mappings channel: 'official', version: "${project.minecraft_version}"
 
+  accessTransformer = true
+
   runs {
     configureEach {
       systemProperty 'forge.logging.console.level', 'debug'
