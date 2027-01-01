@@ -133,6 +133,9 @@ public class FireAlarmSmokeDetectorBlock extends AbstractFireAlarmSignalBlock {
             FireExtinguisherConfig.smokeDetectorRadiusY,
             FireExtinguisherConfig.smokeDetectorRadiusZ);
     this.setPowered(serverLevel, blockPos, armedState, detectedFire);
+    if (detectedFire) {
+      FireAlarmNetwork.activateSource(serverLevel, blockPos);
+    }
   }
 
   @Override

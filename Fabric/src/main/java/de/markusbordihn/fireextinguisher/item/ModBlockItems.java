@@ -32,6 +32,7 @@ import de.markusbordihn.fireextinguisher.blockitem.FireAlarmLightBlockItem;
 import de.markusbordihn.fireextinguisher.blockitem.FireAlarmSirenBlockItem;
 import de.markusbordihn.fireextinguisher.blockitem.FireAlarmSmokeDetectorBlockItem;
 import de.markusbordihn.fireextinguisher.blockitem.FireAlarmSwitchBlockItem;
+import de.markusbordihn.fireextinguisher.blockitem.FireCabinetBlockItem;
 import de.markusbordihn.fireextinguisher.blockitem.FireExtinguisherBlockItem;
 import de.markusbordihn.fireextinguisher.blockitem.FireExtinguisherSignBlockItem;
 import de.markusbordihn.fireextinguisher.blockitem.FireHydrantBlockItem;
@@ -73,6 +74,7 @@ public class ModBlockItems {
   public static Item EXIT_SIGN_PLAIN_RIGHT;
   public static Item FIRE_POLE;
   public static Item FIRE_HYDRANT;
+  public static Item FIRE_CABINET;
 
   protected ModBlockItems() {}
 
@@ -235,5 +237,10 @@ public class ModBlockItems {
             BuiltInRegistries.ITEM,
             Constants.MOD_ID_PREFIX + FireHydrantBlockItem.ID,
             new FireHydrantBlockItem(FireStationBlocks.FIRE_HYDRANT));
+    FIRE_CABINET =
+        Registry.register(
+            BuiltInRegistries.ITEM,
+            Constants.MOD_ID_PREFIX + FireCabinetBlockItem.ID,
+            new FireCabinetBlockItem(FireStationBlocks.FIRE_CABINET));
   }
 }

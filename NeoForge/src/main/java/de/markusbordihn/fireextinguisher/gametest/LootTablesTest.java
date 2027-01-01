@@ -193,4 +193,10 @@ public class LootTablesTest {
         helper, ModBlocks.FIRE_HYDRANT.get(), ModBlockItems.FIRE_HYDRANT.get());
     helper.succeed();
   }
+
+  public void testFireCabinetDrop(GameTestHelper helper) {
+    LootTableTestHelper.testBlockDropItem(
+        helper, ModBlocks.FIRE_CABINET.get(), ModBlockItems.FIRE_CABINET.get());
+    helper.succeed();
+  }
 }

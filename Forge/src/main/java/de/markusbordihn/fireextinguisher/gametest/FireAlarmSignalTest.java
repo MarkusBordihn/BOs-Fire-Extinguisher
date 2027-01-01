@@ -77,4 +77,11 @@ public class FireAlarmSignalTest {
     FireAlarmSignalTestHelper.testSwitchTogglesRedstoneSignal(
         helper, ModBlocks.FIRE_ALARM_SWITCH_JP.get());
   }
+
+  @GameTest(
+      structure = "fire_extinguisher:gametest.3x3x3",
+      maxTicks = FireAlarmSignalTestHelper.DUST_TIMEOUT_TICKS)
+  public void testLightReleasesDustWiring(GameTestHelper helper) {
+    FireAlarmSignalTestHelper.testReleasesDustWiring(helper, ModBlocks.FIRE_ALARM_LIGHT.get());
+  }
 }

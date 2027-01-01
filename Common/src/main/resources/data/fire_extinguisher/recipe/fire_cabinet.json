@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "fire_station",
+  "pattern": ["III", "G G", "IRI"],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "fire_extinguisher:fire_cabinet"
+  }
+}

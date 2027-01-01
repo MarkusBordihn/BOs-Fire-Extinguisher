@@ -55,4 +55,17 @@ public class FireAlarmControlPanelTest {
     FireAlarmControlPanelTestHelper.testLatchingKeepsAlarmsUntilReset(
         helper, ModBlocks.FIRE_ALARM_CONTROL_PANEL.get(), ModBlocks.FIRE_ALARM_BELL.get());
   }
+
+  public void testPanelAndLightOnSameDustAreReleased(GameTestHelper helper) {
+    FireAlarmControlPanelTestHelper.testPanelAndLightOnSameDustAreReleased(
+        helper, ModBlocks.FIRE_ALARM_CONTROL_PANEL.get(), ModBlocks.FIRE_ALARM_LIGHT.get());
+  }
+
+  public void testSmokeDetectorRestoresAlarmAfterRestart(GameTestHelper helper) {
+    FireAlarmControlPanelTestHelper.testSmokeDetectorRestoresAlarmAfterRestart(
+        helper,
+        ModBlocks.FIRE_ALARM_CONTROL_PANEL.get(),
+        ModBlocks.FIRE_ALARM_BELL.get(),
+        ModBlocks.FIRE_ALARM_SMOKE_DETECTOR.get());
+  }
 }

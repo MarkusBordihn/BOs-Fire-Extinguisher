@@ -20,5 +20,5 @@ pluginManagement {
   }
 }
 
-rootProject.name = 'Fire Extinguisher 26.4'
+rootProject.name = 'Fire Extinguisher 26.4.1'
 include("Common", "Fabric", "Forge", "NeoForge")

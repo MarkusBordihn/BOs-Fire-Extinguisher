@@ -41,6 +41,8 @@ public class ModItems {
   // Fire fight weapons
   public static final RegistryObject<Item> FIRE_AXE =
       ITEMS.register(FireAxeItem.ID, FireAxeItem::new);
+  public static final RegistryObject<Item> FIRE_HOSE =
+      ITEMS.register(FireHoseItem.ID, TwoHandedFireHoseItem::new);
 
   // Firefighter armor
   public static final RegistryObject<Item> FIRE_HELMET =

@@ -43,6 +43,24 @@ public class FireExtinguisherTest {
     helper.succeed();
   }
 
+  public void testPlacedFireExtinguisherKeepsItemData(GameTestHelper helper) {
+    FireExtinguisherTestHelper.testPlacedFireExtinguisherKeepsItemData(
+        helper, ModBlockItems.FIRE_EXTINGUISHER.get());
+    helper.succeed();
+  }
+
+  public void testPlacedCopperFireExtinguisherKeepsItemData(GameTestHelper helper) {
+    FireExtinguisherTestHelper.testPlacedFireExtinguisherKeepsItemData(
+        helper, ModBlockItems.FIRE_EXTINGUISHER_COPPER.get());
+    helper.succeed();
+  }
+
+  public void testFireExtinguisherWithoutItemDataDropsNew(GameTestHelper helper) {
+    FireExtinguisherTestHelper.testFireExtinguisherWithoutItemDataDropsNew(
+        helper, ModBlockItems.FIRE_EXTINGUISHER.get());
+    helper.succeed();
+  }
+
   public void testUseExtinguishesBurningPlayer(GameTestHelper helper) {
     FireExtinguisherTestHelper.testUseExtinguishesBurningPlayer(
         helper, ModBlockItems.FIRE_EXTINGUISHER.get());
@@ -57,6 +75,18 @@ public class FireExtinguisherTest {
 
   public void testSprayOnBurningMob(GameTestHelper helper) {
     FireExtinguisherTestHelper.testSprayOnBurningMob(helper, ModBlockItems.FIRE_EXTINGUISHER.get());
+    helper.succeed();
+  }
+
+  public void testSprayOnMobRespectsCooldown(GameTestHelper helper) {
+    FireExtinguisherTestHelper.testSprayOnMobRespectsCooldown(
+        helper, ModBlockItems.FIRE_EXTINGUISHER.get());
+    helper.succeed();
+  }
+
+  public void testSprayOnlyChillsOtherPlayers(GameTestHelper helper) {
+    FireExtinguisherTestHelper.testSprayOnlyChillsOtherPlayers(
+        helper, ModBlockItems.FIRE_EXTINGUISHER.get());
     helper.succeed();
   }
 }
